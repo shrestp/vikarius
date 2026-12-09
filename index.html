@@ -2,7 +2,7 @@
 <title data-keep="">Vikarius Orbit Hero</title>
 <meta data-keep="" name="claude:viewport-fit-sides" content="cover">
 <link data-keep="" rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&amp;family=Jost:wght@700&amp;display=swap" rel="stylesheet" data-keep="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Jost:wght@700&amp;display=swap" rel="stylesheet" data-keep="">
 <style data-keep="">
 /* VOICE occasion: a quiet, minimal homepage hero, desktop prototype
    IDEA an orbit of the work you hand over, circling one calm centre; a white signature writes "Vikarius" behind it
@@ -685,21 +685,21 @@ press('[data-mode]',b=>mode=b.dataset.mode);
 document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===mode));
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const txt=b.parentElement.textContent.replace(/^Copy/,'').trim();try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)}));
 document.querySelector('.orbit').addEventListener('pointerover',()=>hov=true);document.querySelector('.orbit').addEventListener('pointerleave',()=>hov=false);
-// headline: decode "Handled VIKARIUSly." to the hovered card's title, and back when the pointer leaves the ring
-(()=>{const el=$('k2'),ORIG=el.innerHTML,DEF=el.textContent,GLYPHS='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>',rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let raf2=0,showing=DEF;const esc2=c=>c.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// headline: weight morph from "Handled VIKARIUSly." to the hovered card's title (letters grow thin to bold), and back when the pointer leaves the ring
+(()=>{const el=$('k2'),ORIG=el.innerHTML,DEF=el.textContent,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let showing=DEF,tok=0,outA=null;const esc2=c=>c.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function fit(to){el.style.fontSize='';if(to===DEF)return;const keep=el.innerHTML;el.innerHTML='<span style="display:inline-block;white-space:nowrap"></span>';el.firstChild.textContent=to;const max=Math.min(el.parentElement.clientWidth||innerWidth,innerWidth)-32,w=el.firstChild.getBoundingClientRect().width;el.innerHTML=keep;
   if(w>max){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=(fs*max/w*.96)+'px'}}
-function decode(to){if(to===showing)return;showing=to;cancelAnimationFrame(raf2);el.classList.toggle('title',to!==DEF);fit(to);
-  const end=()=>{if(to===DEF)el.innerHTML=ORIG;else el.textContent=to};if(rm){end();return}
-  const from=el.textContent,len=Math.max(from.length,to.length),t0=performance.now(),dur=200+to.length*5;
-  const step=now=>{const k=(now-t0)/dur;let out='';
-    for(let i=0;i<len;i++){const done=k>=(i/len)*.7+.3;const c=to[i]??'';
-      if(done)out+=esc2(c);else if(c===' '||(!c&&k>.5))out+=esc2(c);else out+='<span style="opacity:'+(.15+.5*k).toFixed(2)+'">'+GLYPHS[(Math.random()*GLYPHS.length)|0].replace('<','&lt;').replace('>','&gt;')+'</span>';}
-    el.innerHTML=out;el._fade=.35+.65*Math.min(1,k);if(k<1)raf2=requestAnimationFrame(step);else{el._fade=1;end()}};
-  raf2=requestAnimationFrame(step)}
-tiles.forEach((t,i)=>t.addEventListener('pointerenter',()=>{if(!editing){hero.classList.add('hov-ready','tile-hov');decode(LABELS[i])}}));
-orbit.addEventListener('pointerleave',()=>{hero.classList.remove('tile-hov');if(!editing)decode(DEF)});
+const split=root=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const s=document.createElement('span');s.className='wm';s.style.display='inline-block';s.style.whiteSpace='pre';s.dataset.i=i++;s.textContent=ch;f.appendChild(s)});c.replaceWith(f)}else walk(c)})};walk(root)};
+function show(to){const id=++tok;el.classList.toggle('title',to!==DEF);fit(to);
+  if(to===DEF)el.innerHTML=ORIG;else el.textContent=to;
+  if(rm)return;split(el);
+  el.querySelectorAll('.wm').forEach(c=>{const w=getComputedStyle(c).fontWeight;c.animate([{fontWeight:100,opacity:0},{fontWeight:100,opacity:1,offset:.25},{fontWeight:w,opacity:1}],{duration:520,delay:c.dataset.i*18,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})});
+  setTimeout(()=>{if(tok===id){if(to===DEF)el.innerHTML=ORIG;else el.textContent=to}},560+to.length*18)}
+function morph(to){if(to===showing)return;showing=to;if(outA)outA.cancel();if(rm){show(to);return}
+  outA=el.animate([{opacity:1},{opacity:0}],{duration:140,easing:'ease-in',fill:'forwards'});const a=outA;a.onfinish=()=>{if(a!==outA)return;show(to);a.cancel();outA=null}}
+tiles.forEach((t,i)=>t.addEventListener('pointerenter',()=>{if(!editing){hero.classList.add('hov-ready','tile-hov');morph(LABELS[i])}}));
+orbit.addEventListener('pointerleave',()=>{hero.classList.remove('tile-hov');if(!editing)morph(DEF)});
 })();
 // ---------- edit mode: drag things, tweak properties of what you click, Save publishes this page ----------
 (()=>{
