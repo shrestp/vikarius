@@ -32,11 +32,11 @@ body.menu-open .burger i:nth-child(even){opacity:0;transform:scale(.2)}
 body.menu-open .menu{opacity:1;visibility:visible;transition:opacity .4s}
 .menu ul{list-style:none;margin:0;padding:0}
 .menu li{overflow:hidden}
-.menu a{display:inline-flex;align-items:baseline;gap:16px;font:600 clamp(32px,4.4vw,49px)/1.22 Inter,sans-serif;letter-spacing:-.03em;text-decoration:none;transform:translateY(105%);transition:transform .6s cubic-bezier(.2,.8,.2,1),color .2s}
-.menu a small{width:22px;flex:none;font:500 12px/1 Inter,sans-serif;letter-spacing:.08em;color:var(--mute)}
-.menu a:hover,.menu a[aria-current]{color:var(--blue)}
+.menu a{display:inline-flex;align-items:baseline;gap:16px;font:600 clamp(32px,4.4vw,49px)/1.22 Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);text-decoration:none;transform:translateY(105%);transition:transform .6s cubic-bezier(.2,.8,.2,1),color .2s}
+.menu a small{width:22px;flex:none;font:500 12px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.08em;color:var(--mute)}
+.menu a:hover,.menu a:focus-visible,.menu a[aria-current]{color:var(--blue);outline:none}
 body.menu-open .menu a{transform:none}
-body.menu-open .menu li:nth-child(2) a{transition-delay:.05s}body.menu-open .menu li:nth-child(3) a{transition-delay:.1s}body.menu-open .menu li:nth-child(4) a{transition-delay:.15s}body.menu-open .menu li:nth-child(5) a{transition-delay:.2s}
+body.menu-open .menu li:nth-child(1) a{transition-delay:.06s}body.menu-open .menu li:nth-child(2) a{transition-delay:.11s}body.menu-open .menu li:nth-child(3) a{transition-delay:.16s}
 body.open .site-logo,body.open .burger{opacity:0;pointer-events:none}
 .site-logo,.burger{transition:opacity .4s}
 body.menu-open .frame,body.menu-open .cross,body.menu-open .note{opacity:0!important}
@@ -49,24 +49,33 @@ body.loading .navblur,body.open .navblur,body.menu-open .navblur{opacity:0}
 .canvas.pan{transition:transform 1.1s var(--ease)}
 .canvas.zoom{transition:transform 1.5s var(--zoom-ease)}
 .cell{position:absolute;overflow:hidden;border-radius:44px;background:#e2e2e2;cursor:pointer;filter:grayscale(1) brightness(1.35) contrast(.8);opacity:0;transition:filter 1.6s var(--ease),opacity .6s var(--ease)}
-.ready .cell{opacity:.3;transition-delay:var(--d,0s),var(--d,0s)}
-.ready .cell.sel{opacity:1;filter:none}
-.ready .cell:not(.sel):hover{opacity:.55;transition-delay:0s}
+/* every cover shows in full colour; only the hovered card gets the veil */
+.ready .cell{opacity:1;filter:none;transition-delay:var(--d,0s),var(--d,0s)}
 .cell svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cell .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0E1421}
 @media(max-width:700px){.cell .thumb{object-fit:contain}}
-/* focused card: a dark veil so its labels read clearly; hover lifts it (and the labels) to show the cover */
-.cell::after{content:"";position:absolute;inset:0;background:rgba(8,10,16,.6);opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
-.ready .cell.sel::after{opacity:1}
-.ready .cell.sel:hover::after,body.open .cell.sel::after{opacity:0}
+/* hovered card: a dark veil so its labels read clearly */
+.cell::after{content:"";position:absolute;inset:0;background:rgba(8,10,16,.8);opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+body.veil .ready .cell.sel::after{opacity:1}
+body.open .ready .cell.sel::after{opacity:0}
+body:not(.veil):not(.open):not(.loading) .frame .lab,body:not(.veil):not(.open):not(.loading) .cross{opacity:0!important}
 .cell>svg,.cell>.thumb{transition:filter .5s var(--ease),scale .5s var(--ease)}
-.ready .cell.sel>svg,.ready .cell.sel>.thumb{filter:blur(10px);scale:1.06}
-.ready .cell.sel:hover>svg,.ready .cell.sel:hover>.thumb,body.open .cell.sel>svg,body.open .cell.sel>.thumb{filter:none;scale:1}
-.frame.peek .lab{opacity:0!important}
+.ready .cell.sel>svg,.ready .cell.sel>.thumb{filter:none;scale:1}
+body.veil .ready .cell.sel>svg,body.veil .ready .cell.sel>.thumb{scale:1.03}
+body.open .cell.sel>svg,body.open .cell.sel>.thumb{filter:none;scale:1}
+/* hover: the veil glides quickly to the card under the cursor */
+body.quick:not(.zooming) .frame{transition:width 1.5s var(--zoom-ease),height 1.5s var(--zoom-ease),border-radius 1.5s var(--zoom-ease),left .55s var(--ease),top .55s var(--ease)}
+body.quick:not(.zooming) .cross{transition:color .5s,opacity .5s,left .55s var(--ease),top .55s var(--ease)}
+.cell::after{transition:opacity .35s var(--ease)}
+.cell>svg,.cell>.thumb{transition:filter .35s var(--ease),scale .5s var(--ease)!important}
+.ready .cell{transition:filter .45s var(--ease),opacity .45s var(--ease)}
 @media(hover:none){.ready .cell.sel>svg,.ready .cell.sel>.thumb{filter:none;scale:1}.cell::after{background:linear-gradient(transparent 55%,rgba(8,10,16,.75))}}
 body.about .stage{opacity:0;pointer-events:none}
 /* frame overlay: matches the focused tile */
-.frame{position:fixed;left:50%;top:50%;width:var(--fw);height:var(--fh);translate:-50% -50%;transform:translate(var(--dx,0px),var(--dy,0px));pointer-events:none;z-index:5;border-radius:16px;transition:width 1.5s var(--zoom-ease),height 1.5s var(--zoom-ease),border-radius 1.5s var(--zoom-ease)}
+.frame{position:fixed;left:var(--fx,50%);top:var(--fy,50%);width:var(--fw);height:var(--fh);translate:-50% -50%;transform:translate(var(--dx,0px),var(--dy,0px));pointer-events:none;z-index:5;border-radius:16px;transition:width 1.5s var(--zoom-ease),height 1.5s var(--zoom-ease),border-radius 1.5s var(--zoom-ease),left 1.1s var(--ease),top 1.1s var(--ease)}
+body.zooming .frame{transition:width 1.5s var(--zoom-ease),height 1.5s var(--zoom-ease),border-radius 1.5s var(--zoom-ease),left 1.5s var(--zoom-ease),top 1.5s var(--zoom-ease)}
+body.open .frame,body.loading .frame,body.open .cross,body.loading .cross{left:50%;top:50%}
+body.notr .frame,body.notr .cross{transition:none!important}
 .frame .lab{position:absolute;top:50%;translate:0 -50%;display:flex;align-items:center;gap:14px;color:#fff;font-size:11.5px;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .5s var(--ease),padding 1.5s var(--zoom-ease)}
 .frame .l{left:0;padding-left:32px}
 .frame .l b{font-weight:500;text-transform:uppercase;letter-spacing:.02em}
@@ -86,7 +95,8 @@ body.open .frame .info-btn{display:inline}
 body.loading .frame{border:1px solid #e4e4e4;background:var(--bg)}
 body.loading .frame .lab{opacity:1;color:var(--ink);text-shadow:none;top:50%;bottom:auto;translate:0 -50%}
 /* crosshair */
-.cross{position:fixed;left:50%;top:50%;width:34px;height:34px;translate:-50% -50%;transform:translate(var(--dx,0px),var(--dy,0px));z-index:6;pointer-events:none;color:#fff;transition:color .5s,opacity .5s}
+.cross{position:fixed;left:var(--fx,50%);top:var(--fy,50%);width:34px;height:34px;translate:-50% -50%;transform:translate(var(--dx,0px),var(--dy,0px));z-index:6;pointer-events:none;color:#fff;transition:color .5s,opacity .5s,left 1.1s var(--ease),top 1.1s var(--ease)}
+body.zooming .cross{transition:color .5s,opacity .5s,left 1.5s var(--zoom-ease),top 1.5s var(--zoom-ease)}
 body.loading .cross,.frame.dark~.cross{color:var(--ink)}
 body.about .cross{opacity:0}
 .cross .dots{position:absolute;inset:0;transition:rotate 1.1s var(--ease)}
@@ -133,10 +143,10 @@ body.cs .x{background:#1c1c1c;color:#fff;border-radius:50%;backdrop-filter:blur(
 body.cs.cs-dark .detail,body.cs-dark .csf{background:#0d0d0d}
 body.cs.cs-dark.detail-on:not(.shrink-fade) .cell.sel{background:#0d0d0d}
 body.cs.cs-dark .x{background:#fff;color:#111}
-body.shrink .detail{scale:var(--z,1);border-radius:44px;pointer-events:none;transition:scale 1.5s var(--zoom-ease),border-radius 1.5s var(--zoom-ease),opacity .35s var(--ease)}
+body.shrink .detail{scale:var(--z,1);translate:calc(-50% + var(--sx,0px)) calc(-50% + var(--sy,0px));border-radius:44px;pointer-events:none;transition:scale 1.5s var(--zoom-ease),translate 1.5s var(--zoom-ease),border-radius 1.5s var(--zoom-ease),opacity .35s var(--ease)}
 body.shrink-fade .detail{opacity:0}
 body.shrink .x{opacity:0;pointer-events:none}
-body.grow .detail{transition:scale 1.5s var(--zoom-ease),border-radius 1.5s var(--zoom-ease),opacity .6s var(--ease) .1s}
+body.grow .detail{transition:scale 1.5s var(--zoom-ease),translate 1.5s var(--zoom-ease),border-radius 1.5s var(--zoom-ease),opacity .6s var(--ease) .1s}
 body.notr .detail{transition:none!important}
 body.grow .x{opacity:0;pointer-events:none}
 /* nav pill */
@@ -185,14 +195,12 @@ body.open .note,body.about .note,body.loading .note{opacity:0}
 <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
 <nav class="menu" id="menu" aria-hidden="true">
   <ul>
-    <li><a href="../"><small>01</small>Home</a></li>
-    <li><a href="../#how"><small>02</small>How we help</a></li>
-    <li><a href="../#build"><small>03</small>What we build</a></li>
-    <li><a href="#" aria-current="page" id="menuWork"><small>04</small>Work</a></li>
-    <li><a href="../#faq"><small>05</small>FAQ</a></li>
+    <li><a href="#" aria-current="page" id="menuWork"><small>01</small>Work</a></li>
+    <li><a href="../about/"><small>02</small>About</a></li>
+    <li><a href="../#contact"><small>03</small>Contact</a></li>
   </ul>
 </nav>
-<main class="stage" id="stage" aria-label="Project wall: scroll or use arrow keys to move, click or Enter to open"><div class="canvas" id="canvas"></div></main>
+<main class="stage" id="stage" aria-label="Project wall: every project is shown; scroll or use arrow keys to move, click or Enter to open"><div class="canvas" id="canvas"></div></main>
 
 <div class="frame" id="frame" aria-live="polite">
   <div class="lab l" id="labL"></div>
@@ -258,7 +266,9 @@ const P_ALL=[
  sum:'A league app with live leaderboards for a small sports business.',prob:'Local golf leagues kept scores by hand.',built:'An app for running local leagues, with live leaderboards.',ai:false}
 ];
 const P=P_ALL.filter(p=>p.cs);
-const COLS=4,ROWS=Math.ceil(P.length/4),START=1,YR='20XX';
+let COLS=3,ROWS=Math.ceil(P.length/3);const START=1,YR='20XX';let arow=0;
+/* grid slot for project i: a short last row is centred, so a single last project sits in the middle column */
+function pos(i){const r=Math.floor(i/COLS),k=P.length-r*COLS;return{r,c:i%COLS+(k<COLS?(COLS-k)/2:0)}}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const W='rgba(255,255,255,';
@@ -285,24 +295,38 @@ function art(p,v=0){if(p.img&&!v)return `<img class="thumb" src="${esc(p.img)}" 
 /* layout */
 const canvas=$('#canvas'),frame=$('#frame'),body=document.body;
 let VW,VH,cw,ch,G=24,Z,sel=START,off={x:0,y:0},state='grid';
-function measure(){VW=innerWidth;VH=innerHeight;const ph=VW<=700;cw=ph?VW:.99*VW;ch=ph?VH:.98*VH;Z=ph?Math.min(.8,(VW-56)/cw):Math.min(.375,560/cw*1.0);if(!ph)Z=.375;
+function measure(){VW=innerWidth;VH=innerHeight;const ph=VW<=700;cw=ph?VW:.99*VW;ch=ph?VH:.98*VH;COLS=ph?1:3;ROWS=Math.ceil(P.length/COLS);arow=pos(sel).r;
+ /* every column fits across the screen: no sideways panning */
+ Z=ph?Math.min(.8,(VW-56)/cw):(VW-2*Math.max(32,VW*.03))/(COLS*cw+(COLS-1)*G);
  frame.style.setProperty('--fw',cw*Z+'px');frame.style.setProperty('--fh',ch*Z+'px');
- canvas.querySelectorAll('.cell').forEach((el,i)=>{el.style.width=cw+'px';el.style.height=ch+'px';el.style.left=(i%COLS)*(cw+G)+'px';el.style.top=Math.floor(i/COLS)*(ch+G)+'px'});
+ canvas.querySelectorAll('.cell').forEach((el,i)=>{el.style.width=cw+'px';el.style.height=ch+'px';const q=pos(i);el.style.left=q.c*(cw+G)+'px';el.style.top=q.r*(ch+G)+'px'});
  place(false)}
-function place(anim,zoom){const z=state==='grid'?Z:1;const cx=(sel%COLS)*(cw+G)+cw/2,cy=Math.floor(sel/COLS)*(ch+G)+ch/2;
- canvas.className='canvas'+(anim?(zoom?' zoom':' pan'):'');
- canvas.style.transform=`translate(${VW/2+off.x}px,${VH/2+off.y}px) scale(${z}) translate(${-cx}px,${-cy}px)`}
+/* grid offset: the wall is centred across the width; vertically it follows the focused row, kept inside the screen */
+function gridT(){const gw=(COLS*cw+(COLS-1)*G)*Z,gh=(ROWS*ch+(ROWS-1)*G)*Z,top=VW<=700?24:96,bot=VW<=700?24:40,q={r:Math.min(arow,ROWS-1)};
+ const tx=(VW-gw)/2;let ty;if(gh<=VH-top-bot)ty=top+(VH-top-bot-gh)/2;else{ty=VH/2-(q.r*(ch+G)+ch/2)*Z;if(VW>700)ty=Math.min(top,Math.max(VH-bot-gh,ty))}return{tx,ty}}
+function tileXY(i){const{tx,ty}=gridT(),q=pos(i);return{x:tx+(q.c*(cw+G)+cw/2)*Z,y:ty+(q.r*(ch+G)+ch/2)*Z}}
+function place(anim,zoom){const q=pos(sel),cx=q.c*(cw+G)+cw/2,cy=q.r*(ch+G)+ch/2;
+ canvas.className='canvas'+(anim?(zoom?' zoom':' pan'):'');body.classList.toggle('zooming',!!(anim&&zoom));
+ if(!anim)body.classList.add('notr');
+ if(state==='grid'){const{tx,ty}=gridT(),t=tileXY(sel);canvas.style.transform=`translate(${tx}px,${ty}px) scale(${Z})`;body.style.setProperty('--fx',t.x+'px');body.style.setProperty('--fy',t.y+'px')}
+ else canvas.style.transform=`translate(${VW/2}px,${VH/2}px) scale(1) translate(${-cx}px,${-cy}px)`;
+ if(!anim){void frame.offsetWidth;body.classList.remove('notr')}}
+function shrinkTo(){const t=tileXY(sel),d=$('#detail');d.style.setProperty('--z',Z);d.style.setProperty('--sx',t.x-VW/2+'px');d.style.setProperty('--sy',t.y-VH/2+'px')}
 canvas.innerHTML=P.map((p,i)=>`<div class="cell" data-i="${i}" role="button" aria-label="${esc(p.t)}, ${esc(p.c)}">${art(p)}</div>`).join('');
 const cells=[...canvas.children];
-cells.forEach((c,k)=>{c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&k===sel&&state==='grid')frame.classList.add('peek')});c.addEventListener('pointerleave',()=>frame.classList.remove('peek'))});
+let ht=null,vt=null;const veil=on=>body.classList.toggle('veil',on);
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches)veil(true);
+cells.forEach((c,k)=>{c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(ht);clearTimeout(vt);
+  ht=setTimeout(()=>{if(state!=='grid'||body.classList.contains('menu-open')||body.classList.contains('loading'))return;if(k!==sel)select(k,body.classList.contains('veil'),true);veil(true)},60)});
+ c.addEventListener('pointerleave',e=>{clearTimeout(ht);if(e.pointerType!=='mouse'||state!=='grid')return;vt=setTimeout(()=>veil(false),140)})});
 function labels(){const p=P[sel];
  $('#labL').innerHTML=`<b>${esc(p.n)}</b><span class="cl">${esc(p.c)}</span>`;
  $('#labR').innerHTML=`<button class="info-btn" id="infoBtn" type="button">${body.classList.contains('info-on')?'Close':'Info'}</button><span>${esc(p.d)} &bull; ${esc(p.yr||YR)}</span>`}
 let lt=null;
-function select(i,anim=true){i=Math.max(0,Math.min(P.length-1,i));const dc=(i%COLS)-(sel%COLS),dr=Math.floor(i/COLS)-Math.floor(sel/COLS);
+function select(i,anim=true,hover=false){i=Math.max(0,Math.min(P.length-1,i));const a=pos(i),b=pos(sel),dc=Math.round(a.c-b.c),dr=a.r-b.r;
  if(i===sel&&!off.x&&!off.y)return;
- sel=i;off={x:0,y:0};frame.classList.remove('peek');cells.forEach((c,k)=>c.classList.toggle('sel',k===sel));
- frame.classList.remove('show');clearTimeout(lt);lt=setTimeout(()=>{labels();frame.classList.add('show')},anim?650:0);
+ sel=i;off={x:0,y:0};body.classList.toggle('quick',hover);if(!hover)arow=pos(i).r;cells.forEach((c,k)=>c.classList.toggle('sel',k===sel));
+ frame.classList.remove('show');clearTimeout(lt);lt=setTimeout(()=>{labels();frame.classList.add('show')},anim?(hover?300:650):0);
  rot+=(dc+dr)*360;$('#dots').style.rotate=rot+'deg';place(anim);
  history.replaceState(null,'',location.pathname+location.search)}
 let rot=0;
@@ -314,7 +338,7 @@ function openP(){if(state!=='grid')return;state='opening';body.classList.add('op
  $('#imgs').scrollTop=0;ring(0);
  $('#info').innerHTML=`<h2 class="disp">${esc(p.sum)}</h2><div class="irow"><p>${esc(p.prob)} ${esc(p.built)}${p.res?' '+esc(p.res):''}</p><div class="imeta"><div><span>Client</span>${esc(p.c)}</div><div><span>Timeline</span>${YR}</div><div><span>Industry</span>${esc(p.sec)}</div><div><span>Work</span><ul><li>${esc(p.d)}</li><li>${esc(p.r)}</li><li>${p.ai?esc(p.ai):'No AI'}</li></ul></div></div></div>`;
  /* the page starts at tile size inside the card and grows with the zoom, fading in as it goes */
- const dv=$('#detail');dv.scrollTop=0;dv.style.setProperty('--z',Z);
+ const dv=$('#detail');dv.scrollTop=0;shrinkTo();
  body.classList.add('notr','shrink','shrink-fade','detail-on');void dv.offsetWidth;body.classList.remove('notr');body.classList.add('grow');
  place(true,true);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(state==='opening')body.classList.remove('shrink','shrink-fade')}));
@@ -325,7 +349,7 @@ function closeP(){if(state!=='detail')return;
  {/* every project: the open page itself shrinks into its tile, then fades to the cover */
   state='closing';body.classList.remove('info-on');frame.classList.remove('show');
   try{const f=$('.csf');if(f){f.blur();f.tabIndex=-1}window.focus();if(document.activeElement)document.activeElement.blur()}catch(e){}
-  $('#detail').style.setProperty('--z',Z);body.classList.add('shrink');body.classList.remove('open');
+  shrinkTo();body.classList.add('shrink');body.classList.remove('open');
   state='grid';place(true,true);state='closing';
   setTimeout(()=>body.classList.add('shrink-fade'),1150);
   setTimeout(()=>{body.classList.remove('detail-on');state='grid';labels();frame.classList.add('show');history.replaceState(null,'',location.pathname+location.search);
@@ -333,7 +357,7 @@ function closeP(){if(state!=='detail')return;
  state='closing';body.classList.remove('info-on','detail-on');frame.classList.remove('show');
  setTimeout(()=>{body.classList.remove('open');state='grid';place(true,true);setTimeout(()=>{labels();frame.classList.add('show')},1300);history.replaceState(null,'',location.pathname+location.search)},400)}
 function step(d){/* next/prev inside detail */const i=(sel+d+P.length)%P.length;body.classList.remove('detail-on','info-on');
- setTimeout(()=>{sel=i;cells.forEach((c,k)=>c.classList.toggle('sel',k===sel));place(false);state='grid';body.classList.remove('open');state='grid';
+ setTimeout(()=>{sel=i;arow=pos(i).r;cells.forEach((c,k)=>c.classList.toggle('sel',k===sel));place(false);state='grid';body.classList.remove('open');state='grid';
   // re-open immediately at full size
   body.classList.add('open');state='opening';const p=P[sel];
   $('#imgs').innerHTML=shots(p);
@@ -356,7 +380,10 @@ addEventListener('wheel',e=>{if(body.classList.contains('menu-open'))return;if(s
  if(Date.now()<lock)return;const T=34;
  if(Math.abs(accX)>T&&Math.abs(accX)>Math.abs(acc)){move(Math.sign(accX),0)}else if(Math.abs(acc)>T){move(0,Math.sign(acc))}else return;
  acc=accX=0;lock=Date.now()+850},{passive:false});
-function move(dx,dy){const c=sel%COLS+dx,r=Math.floor(sel/COLS)+dy;if(c<0||c>=COLS||r<0||r>=ROWS)return;select(r*COLS+c)}
+function move(dx,dy){veil(true);const q=pos(sel);let best=-1,bd=1e9;
+ P.forEach((_,i)=>{const o=pos(i);if(dy){if(o.r!==q.r+dy)return;const d=Math.abs(o.c-q.c);if(d<bd-.01){bd=d;best=i}}else if(o.r===q.r&&i===sel+dx)best=i});
+ if(best<0&&dx&&!dy){const n=sel+dx;if(n>=0&&n<P.length)best=n}
+ if(best>=0)select(best)}
 /* no dragging: click a tile to focus or open it; touch screens keep a swipe */
 let drag=null;
 $('#stage').addEventListener('pointerdown',e=>{if(state!=='grid')return;drag={x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse',t:e.target.closest('.cell')}});
@@ -395,7 +422,7 @@ body.classList.add('loading');
 const LOGO=document.querySelector('.card .lg').outerHTML;
 $('#labL').innerHTML=LOGO;$('#labR').innerHTML='<span class="clock"></span>';tickClock();
 const hashI=P.findIndex(p=>p.id===location.hash.slice(1));
-measure();cells.forEach((c,k)=>{const d=Math.abs(k%COLS-sel%COLS)+Math.abs(Math.floor(k/COLS)-Math.floor(sel/COLS));c.style.setProperty('--d',(k===sel?0:.25+d*.14)+'s')});
+measure();cells.forEach((c,k)=>{const a=pos(k),b=pos(sel),d=Math.abs(a.c-b.c)+Math.abs(a.r-b.r);c.style.setProperty('--d',(k===sel?0:.25+d*.14)+'s')});
 cells[sel].classList.add('sel');
 setTimeout(()=>{body.classList.remove('loading');$('#stage').classList.add('ready');labels();frame.classList.add('show');
  setTimeout(()=>cells.forEach(c=>c.style.removeProperty('--d')),1800);
