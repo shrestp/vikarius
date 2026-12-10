@@ -33,7 +33,7 @@ body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .badge{position:absolute;right:9px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px rgba(255,255,255,.85);display:grid;place-items:center;transition:background .35s,transform .35s}
 .badge svg{width:8px;height:8px;opacity:0;transition:opacity .25s}
 .badge path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.tile.ok .badge{background:var(--blue);transform:scale(1.1)}.tile.ok .badge svg{opacity:1}
+.tile.ok .badge{background:var(--blue);transform:scale(1.1)}.orbit .badge{display:none!important}.tile.ok .badge svg{opacity:1}
 .mark{position:absolute;left:50%;transform:translate(-50%,-50%);text-align:center;width:300px}
 .disc{width:var(--disc,104px);height:var(--disc,104px);border-radius:50%;margin:0 auto 14px;position:relative;overflow:hidden;background:radial-gradient(circle at 35% 30%,#819af2,#356ce5 45%,#1c3f8b 100%);box-shadow:0 14px var(--glow-blur,40px) color-mix(in srgb,var(--glow,#356ce5) var(--glow-amt,35%),transparent)}
 .disc::before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.35),transparent 40%);animation:spin 6s linear infinite}
