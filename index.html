@@ -599,7 +599,7 @@ body.menu-open .topbar,body.editing .topbar{opacity:0}
 <div data-keep="" id="intro" class="intro" aria-hidden="true"><style>
 .intro{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;clip-path:inset(0 0 0 0);transition:clip-path 1.4s cubic-bezier(.76,0,.24,1)}
 .intro.out{clip-path:inset(0 0 100% 0)}.intro.gone{display:none}
-.intro-st{display:flex;align-items:center;justify-content:center;transition:transform 1.4s cubic-bezier(.76,0,.24,1),translate 1.2s cubic-bezier(.76,0,.24,1)}.intro.out .intro-st{transform:translateY(-34vh)}
+.intro-st{display:flex;align-items:center;justify-content:center;transition:transform 1.4s cubic-bezier(.76,0,.24,1),translate 1.1s cubic-bezier(.76,0,.24,1)}.intro.out .intro-st{transform:translateY(-34vh)}
 .intro-st>*{flex:none}.intro-sj{height:clamp(52px,7vw,96px);width:calc(clamp(52px,7vw,96px)*1.0629);opacity:0;transform:scale(.92);filter:blur(8px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),filter .6s}
 .intro-sj.on{opacity:1;transform:none;filter:none}.intro-sj.dim{opacity:.38}
 .iw{display:block;max-width:0;overflow:hidden;transition:max-width 1.1s cubic-bezier(.76,0,.24,1)}.iw>*{display:block;width:max-content;margin-left:clamp(18px,2.6vw,40px);opacity:0;transform:translateX(18px);filter:blur(6px);transition:opacity .6s .25s,transform .8s cubic-bezier(.2,.8,.2,1) .25s,filter .6s .25s}
@@ -612,7 +612,7 @@ body.menu-open .topbar,body.editing .topbar{opacity:0}
 let skip=/[?&#]edit\b/.test(location.href);
 let go;window.__introP=new Promise(r=>go=r);if(skip){el.classList.add('gone');go();return}
 const [a,b,c]=el.querySelectorAll('.intro-st>*'),q=(f,t)=>setTimeout(f,t),on=x=>x.classList.add('on'),open=x=>{const k=x.firstElementChild,w=k.getBoundingClientRect().width+parseFloat(getComputedStyle(k).marginLeft)||0;x.style.maxWidth=Math.ceil(w)+2+'px';x.classList.add('on')};
-q(()=>on(a),100);q(()=>open(b),1000);q(()=>open(c),1900);q(()=>{a.classList.add('dim');b.firstElementChild.classList.add('dim');const st=el.querySelector('.intro-st'),r=c.firstElementChild.getBoundingClientRect();st.style.translate=Math.round(innerWidth/2-(r.left+r.width/2))+'px 0'},2900);q(go,4100);q(()=>el.classList.add('out'),4250);q(()=>el.classList.add('gone'),5700);
+q(()=>on(a),100);q(()=>open(b),1000);q(()=>{const st=el.querySelector('.intro-st'),rs=st.getBoundingClientRect(),k=c.firstElementChild,ml=parseFloat(getComputedStyle(k).marginLeft)||0,lw=k.getBoundingClientRect().width,cx=(innerWidth-(rs.width+ml+lw))/2+rs.width+ml+lw/2;st.style.translate=Math.round(innerWidth/2-cx)+'px 0';open(c);a.classList.add('dim');b.firstElementChild.classList.add('dim')},1900);q(go,3500);q(()=>el.classList.add('out'),3650);q(()=>el.classList.add('gone'),5100);
 el.addEventListener('click',()=>{go();el.classList.add('out');q(()=>el.classList.add('gone'),1450)})})();</script>
 <div data-keep="" class="topbar" id="topbar" aria-hidden="true"></div>
 <button data-keep="" class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
