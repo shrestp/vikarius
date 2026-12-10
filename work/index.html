@@ -44,7 +44,7 @@ body.menu-open .frame,body.menu-open .cross,body.menu-open .note{opacity:0!impor
 .navblur{position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 84px);z-index:29;pointer-events:none;background:rgba(239,239,239,.04);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);opacity:1;transition:opacity .35s}
 body.loading .navblur,body.open .navblur,body.menu-open .navblur{opacity:0}
 /* stage + canvas */
-.stage{position:fixed;inset:0;overflow:hidden;transition:opacity .8s var(--ease)}
+.stage{position:fixed;inset:0;overflow:hidden;transform:translate(var(--dx,0px),var(--dy,0px));transition:opacity .8s var(--ease)}
 .canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .canvas.pan{transition:transform 1.1s var(--ease)}
 .canvas.zoom{transition:transform 1.5s var(--zoom-ease)}
@@ -66,7 +66,7 @@ body.loading .navblur,body.open .navblur,body.menu-open .navblur{opacity:0}
 @media(hover:none){.ready .cell.sel>svg,.ready .cell.sel>.thumb{filter:none;scale:1}.cell::after{background:linear-gradient(transparent 55%,rgba(8,10,16,.75))}}
 body.about .stage{opacity:0;pointer-events:none}
 /* frame overlay: matches the focused tile */
-.frame{position:fixed;left:50%;top:50%;width:var(--fw);height:var(--fh);translate:-50% -50%;pointer-events:none;z-index:5;border-radius:16px;transition:width 1.5s var(--zoom-ease),height 1.5s var(--zoom-ease),border-radius 1.5s var(--zoom-ease)}
+.frame{position:fixed;left:50%;top:50%;width:var(--fw);height:var(--fh);translate:-50% -50%;transform:translate(var(--dx,0px),var(--dy,0px));pointer-events:none;z-index:5;border-radius:16px;transition:width 1.5s var(--zoom-ease),height 1.5s var(--zoom-ease),border-radius 1.5s var(--zoom-ease)}
 .frame .lab{position:absolute;top:50%;translate:0 -50%;display:flex;align-items:center;gap:14px;color:#fff;font-size:11.5px;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .5s var(--ease),padding 1.5s var(--zoom-ease)}
 .frame .l{left:0;padding-left:32px}
 .frame .l b{font-weight:500;text-transform:uppercase;letter-spacing:.02em}
@@ -86,7 +86,7 @@ body.open .frame .info-btn{display:inline}
 body.loading .frame{border:1px solid #e4e4e4;background:var(--bg)}
 body.loading .frame .lab{opacity:1;color:var(--ink);text-shadow:none;top:50%;bottom:auto;translate:0 -50%}
 /* crosshair */
-.cross{position:fixed;left:50%;top:50%;width:34px;height:34px;translate:-50% -50%;z-index:6;pointer-events:none;color:#fff;transition:color .5s,opacity .5s}
+.cross{position:fixed;left:50%;top:50%;width:34px;height:34px;translate:-50% -50%;transform:translate(var(--dx,0px),var(--dy,0px));z-index:6;pointer-events:none;color:#fff;transition:color .5s,opacity .5s}
 body.loading .cross,.frame.dark~.cross{color:var(--ink)}
 body.about .cross{opacity:0}
 .cross .dots{position:absolute;inset:0;transition:rotate 1.1s var(--ease)}
@@ -180,19 +180,19 @@ body.open .note,body.about .note,body.loading .note{opacity:0}
 
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Vikarius selected work</h1>
 <div class="navblur" aria-hidden="true"></div>
-<a class="site-logo" href="../" target="_blank" rel="noopener" aria-label="Vikarius home"><svg class="lg" viewBox="0 0 695.58 110.12" role="img" aria-label="VIKARIUS"><path fill="currentColor" d="M162.58,2.91v104.3h-27.11V2.91H162.58Z"></path><path fill="currentColor" d="M204.64,45.93L237.7,2.91h33.48l-41.37,49.38,45.24,54.92h-35.14l-35.27-45.23v45.23h-27.12V2.91h27.12V45.93Z"></path><path fill="currentColor" d="M344.08,89.09h-38.74l-6.22,18.12h-28.91L309.91,2.91h29.6l39.7,104.3h-28.91L344.08,89.09ZM336.88,68.48l-12.17-34.73-12.17,34.73H336.88Z"></path><path fill="currentColor" d="M470.93,107.21h-33.75l-25.87-40.12v40.12h-27.12V2.91h42.2q8.71,0,15.21,2.56t10.72,6.98,6.37,10.24,2.14,12.45q0,11.9-5.74,19.3-5.74,7.4-16.95,10.02L470.93,107.21ZM411.31,49.53h5.12q8.02,0,12.31-3.33,4.28-3.31,4.29-9.54,0-6.23-4.29-9.55-4.29-3.31-12.31-3.31h-5.12V49.53Z"></path><path fill="currentColor" d="M502.47,2.91v104.3h-27.11V2.91H502.47Z"></path><path fill="currentColor" d="M544.52,2.91v56.71q0,4.57.35,9.34t2.07,8.65,5.47,6.29,10.51,2.42,10.45-2.42,5.46-6.29,2.14-8.65.35-9.34V2.91h26.98v60.45q0,24.35-11.14,35.55-11.14,11.21-34.24,11.21-23.1,0-34.31-11.21-11.2-11.2-11.2-35.55V2.91H544.52Z"></path><path fill="currentColor" d="M680.5,29.61q-4.42-3.6-8.85-5.33t-8.58-1.73q-5.25,0-8.57,2.49-3.32,2.49-3.32,6.5,0,2.77,1.66,4.57,1.66,1.8,4.36,3.11,2.69,1.31,6.08,2.28,3.39.97,6.71,2.08,13.28,4.43,19.44,11.82,6.15,7.41,6.15,19.3,0,8.03-2.69,14.53-2.7,6.5-7.89,11.13-5.19,4.64-12.73,7.2-7.54,2.55-17.08,2.56-19.78,0-36.66-11.76l11.62-21.86q6.09,5.39,12.04,8.02,5.94,2.63,11.75,2.63,6.64,0,9.9-3.04,3.24-3.04,3.25-6.92,0-2.35-.83-4.08-.83-1.73-2.77-3.18-1.94-1.45-5.05-2.7-3.11-1.24-7.54-2.77-5.26-1.65-10.31-3.66-5.05-2-8.99-5.33-3.94-3.32-6.36-8.37-2.42-5.04-2.42-12.79,0-7.75,2.56-14.04,2.56-6.3,7.19-10.79,4.64-4.5,11.35-6.99Q650.62,0,658.93,0q7.74,0,16.18,2.14,8.44,2.15,16.19,6.3L680.5,29.61Z"></path><polygon fill="currentColor" points="0 2.91 41.32 2.91 81.29 71.98 59.61 107.21 0 2.91"></polygon><polygon fill="#557eee" points="68.34 2.91 119.9 2.91 93.66 48.26 93.66 18.25 68.34 2.91"></polygon></svg>
+<a class="site-logo" href="../" aria-label="Vikarius home"><svg class="lg" viewBox="0 0 695.58 110.12" role="img" aria-label="VIKARIUS"><path fill="currentColor" d="M162.58,2.91v104.3h-27.11V2.91H162.58Z"></path><path fill="currentColor" d="M204.64,45.93L237.7,2.91h33.48l-41.37,49.38,45.24,54.92h-35.14l-35.27-45.23v45.23h-27.12V2.91h27.12V45.93Z"></path><path fill="currentColor" d="M344.08,89.09h-38.74l-6.22,18.12h-28.91L309.91,2.91h29.6l39.7,104.3h-28.91L344.08,89.09ZM336.88,68.48l-12.17-34.73-12.17,34.73H336.88Z"></path><path fill="currentColor" d="M470.93,107.21h-33.75l-25.87-40.12v40.12h-27.12V2.91h42.2q8.71,0,15.21,2.56t10.72,6.98,6.37,10.24,2.14,12.45q0,11.9-5.74,19.3-5.74,7.4-16.95,10.02L470.93,107.21ZM411.31,49.53h5.12q8.02,0,12.31-3.33,4.28-3.31,4.29-9.54,0-6.23-4.29-9.55-4.29-3.31-12.31-3.31h-5.12V49.53Z"></path><path fill="currentColor" d="M502.47,2.91v104.3h-27.11V2.91H502.47Z"></path><path fill="currentColor" d="M544.52,2.91v56.71q0,4.57.35,9.34t2.07,8.65,5.47,6.29,10.51,2.42,10.45-2.42,5.46-6.29,2.14-8.65.35-9.34V2.91h26.98v60.45q0,24.35-11.14,35.55-11.14,11.21-34.24,11.21-23.1,0-34.31-11.21-11.2-11.2-11.2-35.55V2.91H544.52Z"></path><path fill="currentColor" d="M680.5,29.61q-4.42-3.6-8.85-5.33t-8.58-1.73q-5.25,0-8.57,2.49-3.32,2.49-3.32,6.5,0,2.77,1.66,4.57,1.66,1.8,4.36,3.11,2.69,1.31,6.08,2.28,3.39.97,6.71,2.08,13.28,4.43,19.44,11.82,6.15,7.41,6.15,19.3,0,8.03-2.69,14.53-2.7,6.5-7.89,11.13-5.19,4.64-12.73,7.2-7.54,2.55-17.08,2.56-19.78,0-36.66-11.76l11.62-21.86q6.09,5.39,12.04,8.02,5.94,2.63,11.75,2.63,6.64,0,9.9-3.04,3.24-3.04,3.25-6.92,0-2.35-.83-4.08-.83-1.73-2.77-3.18-1.94-1.45-5.05-2.7-3.11-1.24-7.54-2.77-5.26-1.65-10.31-3.66-5.05-2-8.99-5.33-3.94-3.32-6.36-8.37-2.42-5.04-2.42-12.79,0-7.75,2.56-14.04,2.56-6.3,7.19-10.79,4.64-4.5,11.35-6.99Q650.62,0,658.93,0q7.74,0,16.18,2.14,8.44,2.15,16.19,6.3L680.5,29.61Z"></path><polygon fill="currentColor" points="0 2.91 41.32 2.91 81.29 71.98 59.61 107.21 0 2.91"></polygon><polygon fill="#557eee" points="68.34 2.91 119.9 2.91 93.66 48.26 93.66 18.25 68.34 2.91"></polygon></svg>
 </a>
 <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
 <nav class="menu" id="menu" aria-hidden="true">
   <ul>
-    <li><a href="../" target="_blank" rel="noopener"><small>01</small>Home</a></li>
-    <li><a href="../#how" target="_blank" rel="noopener"><small>02</small>How we help</a></li>
-    <li><a href="../#build" target="_blank" rel="noopener"><small>03</small>What we build</a></li>
+    <li><a href="../"><small>01</small>Home</a></li>
+    <li><a href="../#how"><small>02</small>How we help</a></li>
+    <li><a href="../#build"><small>03</small>What we build</a></li>
     <li><a href="#" aria-current="page" id="menuWork"><small>04</small>Work</a></li>
-    <li><a href="../#faq" target="_blank" rel="noopener"><small>05</small>FAQ</a></li>
+    <li><a href="../#faq"><small>05</small>FAQ</a></li>
   </ul>
 </nav>
-<main class="stage" id="stage" aria-label="Project wall: scroll, drag or use arrow keys to move, Enter to open"><div class="canvas" id="canvas"></div></main>
+<main class="stage" id="stage" aria-label="Project wall: scroll or use arrow keys to move, click or Enter to open"><div class="canvas" id="canvas"></div></main>
 
 <div class="frame" id="frame" aria-live="polite">
   <div class="lab l" id="labL"></div>
@@ -208,7 +208,7 @@ body.open .note,body.about .note,body.loading .note{opacity:0}
 <button class="x" id="x" type="button" aria-label="Close project"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
 
 <section class="about-v" id="about" aria-label="About Vikarius">
-  <p class="bio disp">Vikarius began in 2004 as SJ Design Studio in Plano, Texas, and works from Plano and Seoul. Since 2012 we’ve built customer-support tools and content for Samsung and LG, and we’ve worked with more than 100 other clients. Now we help small and growing businesses find where AI fits, then build it.<br><a href="../" target="_blank" rel="noopener">Home</a>, <a href="../#how" target="_blank" rel="noopener">How we help</a>, <a href="../#faq" target="_blank" rel="noopener">FAQ</a></p>
+  <p class="bio disp">Vikarius began in 2004 as SJ Design Studio in Plano, Texas, and works from Plano and Seoul. Since 2012 we’ve built customer-support tools and content for Samsung and LG, and we’ve worked with more than 100 other clients. Now we help small and growing businesses find where AI fits, then build it.<br><a href="../">Home</a>, <a href="../#how">How we help</a>, <a href="../#faq">FAQ</a></p>
   <ul class="tl disp">
     <li><span>2004</span><span>Founded as SJ Design Studio, Plano</span></li>
     <li><span>2012–Now</span><span>Support tools for Samsung and LG</span></li>
@@ -357,19 +357,21 @@ addEventListener('wheel',e=>{if(body.classList.contains('menu-open'))return;if(s
  if(Math.abs(accX)>T&&Math.abs(accX)>Math.abs(acc)){move(Math.sign(accX),0)}else if(Math.abs(acc)>T){move(0,Math.sign(acc))}else return;
  acc=accX=0;lock=Date.now()+850},{passive:false});
 function move(dx,dy){const c=sel%COLS+dx,r=Math.floor(sel/COLS)+dy;if(c<0||c>=COLS||r<0||r>=ROWS)return;select(r*COLS+c)}
+/* no dragging: click a tile to focus or open it; touch screens keep a swipe */
 let drag=null;
-$('#stage').addEventListener('pointerdown',e=>{if(state!=='grid')return;drag={x:e.clientX,y:e.clientY,moved:false,t:e.target.closest('.cell')};$('#stage').setPointerCapture(e.pointerId)});
-$('#stage').addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
- if(!drag.moved&&Math.hypot(dx,dy)>6){drag.moved=true;frame.classList.remove('show')}
- if(drag.moved){off={x:dx,y:dy};place(false)}});
-$('#stage').addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;
- if(d.moved){const sx=(cw+G)*Z,sy=(ch+G)*Z;let dc=-Math.round(off.x/sx*1.6),dr=-Math.round(off.y/sy*1.6);
-  dc=Math.max(-1,Math.min(1,dc))||(-Math.sign(off.x)*(Math.abs(off.x)>60?1:0));dr=Math.max(-1,Math.min(1,dr))||(-Math.sign(off.y)*(Math.abs(off.y)>60?1:0));
-  if(Math.abs(off.x)<Math.abs(off.y)*0.6)dc=0;if(Math.abs(off.y)<Math.abs(off.x)*0.6)dr=0;
-  const c=Math.max(0,Math.min(COLS-1,sel%COLS+dc)),r=Math.max(0,Math.min(ROWS-1,Math.floor(sel/COLS)+dr));
-  const n=r*COLS+c;if(n===sel){off={x:0,y:0};place(true);lt=setTimeout(()=>frame.classList.add('show'),500)}else select(n);return}
- if(!d.t)return;const i=+d.t.dataset.i;if(i===sel)openP();else select(i)});
-$('#stage').addEventListener('pointercancel',()=>{drag=null;off={x:0,y:0};place(true)});
+$('#stage').addEventListener('pointerdown',e=>{if(state!=='grid')return;drag={x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse',t:e.target.closest('.cell')}});
+$('#stage').addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;const dx=e.clientX-d.x,dy=e.clientY-d.y;
+ if(Math.hypot(dx,dy)>10){if(d.touch&&state==='grid'&&Math.hypot(dx,dy)>50){if(Math.abs(dx)>Math.abs(dy))move(-Math.sign(dx),0);else move(0,-Math.sign(dy))}return}
+ if(!d.t||state!=='grid')return;const i=+d.t.dataset.i;if(i===sel)openP();else select(i)});
+$('#stage').addEventListener('pointercancel',()=>{drag=null});
+/* gentle drift: the wall leans a little toward the cursor and eases back when the pointer leaves */
+{const MAXX=42,MAXY=28;let tx=0,ty=0,dx=0,dy=0;const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(fine&&!still){
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=-(e.clientX/innerWidth-.5)*2*MAXX;ty=-(e.clientY/innerHeight-.5)*2*MAXY});
+  document.documentElement.addEventListener('mouseleave',()=>{tx=ty=0});
+  (function drift(){const on=state==='grid'&&!body.classList.contains('loading')&&!body.classList.contains('menu-open');const gx=on?tx:0,gy=on?ty:0;
+   dx+=(gx-dx)*.045;dy+=(gy-dy)*.045;if(Math.abs(dx)<.01&&Math.abs(dy)<.01&&!gx&&!gy){dx=dy=0}
+   body.style.setProperty('--dx',dx.toFixed(2)+'px');body.style.setProperty('--dy',dy.toFixed(2)+'px');requestAnimationFrame(drift)})()}}
 addEventListener('keydown',e=>{if(body.classList.contains('loading'))return;if(body.classList.contains('menu-open')){if(e.key==='Escape')setMenu(false);return}
  if(e.key==='Escape'){if(body.classList.contains('info-on')){body.classList.remove('info-on');labels()}else closeP();return}
  if(state==='detail'){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);return}
