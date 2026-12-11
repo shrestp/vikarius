@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 artifact-sync,artifact-local{display:contents}
+artifact-sync,artifact-local{display:contents}
 artifact-sync,artifact-local{display:contents}</style></head><body><title data-keep="">Vikarius Orbit Hero</title>
 <meta data-keep="" name="claude:viewport-fit-sides" content="cover">
 <link data-keep="" rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,7 +137,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
 .logos li:hover img{filter:none;opacity:1;transform:scale(1.06)}
 .proof.shown .logos.in{transition-delay:.3s}
 .foot{background:var(--bg);padding:24px max(6vw,16px) 56px}
-.foot-in{max-width:1240px;margin:0 auto;border-top:1px solid #0000000f;padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.foot-in{max-width:1240px;margin:0 auto;border-top:0;padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
 .foot-in b{font-family:Futura,"Futura PT","Futura Bold",Jost,"Century Gothic",sans-serif;font-weight:700;letter-spacing:.04em;color:var(--ink)}
 .problem{position:relative;background:var(--bg);padding:120px max(6vw,16px) 40px}
 .problem-in{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -645,9 +646,9 @@ el.addEventListener('click',()=>{go();el.classList.add('out');q(()=>el.classList
 </section>
 <section data-keep="" class="nf nf-dark ww" id="what" aria-labelledby="what-h" data-edit="sWhat" data-label="What we do section">
   <svg class="nf-wave" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100Q500 100.0 1000 100Z" style="fill: rgb(255, 255, 255);"></path><path class="lo" d="M0 100Q500 100.0 1000 100V200H0Z" style="fill: rgb(14, 14, 16);"></path></svg>
-  <div class="nf-in">
+  <div class="ww-trail" aria-hidden="true"></div><div class="nf-in">
     <p class="ww-pill rv" data-edit="wwPill" data-label="Pill">What we do</p>
-    <h2 id="what-h" class="ww-h rv" data-edit="wwH" data-label="Heading"><span style="white-space:nowrap">We build tools that</span><br><span class="ww-v">answer.</span></h2>
+    <h2 id="what-h" class="ww-h rv" data-edit="wwH" data-label="Heading"><span style="white-space:nowrap">We build tools that</span><br><span class="ww-v"><span class="sl" style="width: 58px; transition: width 650ms cubic-bezier(0.7, 0, 0.2, 1);"><span class="st" style="transition: transform 650ms cubic-bezier(0.7, 0, 0.2, 1); transform: translateY(-50%);"><i>a</i><i>a</i></span></span><span class="sl" style="width: 61.7578px; transition: width 650ms cubic-bezier(0.7, 0, 0.2, 1) 45ms;"><span class="st" style="transition: transform 650ms cubic-bezier(0.7, 0, 0.2, 1) 45ms; transform: translateY(-50%);"><i>n</i><i>n</i></span></span><span class="sl" style="width: 54.7344px; transition: width 650ms cubic-bezier(0.7, 0, 0.2, 1) 90ms;"><span class="st" style="transition: transform 650ms cubic-bezier(0.7, 0, 0.2, 1) 90ms; transform: translateY(-50%);"><i>s</i><i>s</i></span></span><span class="sl" style="width: 87.2422px; transition: width 650ms cubic-bezier(0.7, 0, 0.2, 1) 135ms;"><span class="st" style="transition: transform 650ms cubic-bezier(0.7, 0, 0.2, 1) 135ms; transform: translateY(-50%);"><i>w</i><i>w</i></span></span><span class="sl" style="width: 60.1719px; transition: width 650ms cubic-bezier(0.7, 0, 0.2, 1) 180ms;"><span class="st" style="transition: transform 650ms cubic-bezier(0.7, 0, 0.2, 1) 180ms; transform: translateY(-50%);"><i>e</i><i>e</i></span></span><span class="sl" style="width: 37.7188px; transition: width 650ms cubic-bezier(0.7, 0, 0.2, 1) 225ms;"><span class="st" style="transition: transform 650ms cubic-bezier(0.7, 0, 0.2, 1) 225ms; transform: translateY(-50%);"><i>r</i><i>r</i></span></span><span class="sl" style="width: 28.3828px; transition: width 650ms cubic-bezier(0.7, 0, 0.2, 1) 270ms;"><span class="st" style="transition: transform 650ms cubic-bezier(0.7, 0, 0.2, 1) 270ms; transform: translateY(-50%);"><i>.</i><i>.</i></span></span></span></h2>
     <p class="ww-lede rv" data-edit="wwLede" data-label="Paragraph">Digital tools with intelligence inside, so they act on your behalf.</p>
     <p class="ww-note rv" data-edit="wwNote" data-label="Latin note"><span><i>vicarius</i> (Latin): one who acts in your place.</span></p>
     <div class="ww-cols rv" data-edit="wwCols" data-label="Columns">
@@ -1819,20 +1820,20 @@ function mount({ stage, svg, read }, value) {
   bag.add(B.unregister);
 
   bag.add(pointer(stage, {
-    move: (p) => { over = unproj(C, p[0], p[1], CH / 2); rate.t = slow; act = -2; pick(); B.wake(); },
+    move: (p, e) => { over = unproj(C, p[0], p[1], CH / 2); rate.t = e && e.pointerType === 'ghost' ? 1 : 2; act = -2; pick(); B.wake(); },
     leave: () => { over = null; rate.t = 1; pick(); B.wake(); },
   }));
   bag.add(() => svg.replaceChildren());
 
   return {
-    set: (v) => { slow = v; if (over) rate.t = v; },
+    set: (v) => { slow = v; },
     destroy: bag.dispose,
   };
 }
 
 hairline({
   name: "loop",
-  means: "A system that keeps running: crates circle the track; point at it to slow the loop and read one crate.",
+  means: "A system that keeps running: crates circle the track; point at it to speed the loop up and read one crate.",
   rules: [4, 6, 7, 8],
   range: [0.35, 0.15, 0.04],
   tour: [[300, 180], [200, 240], [110, 160], null],
@@ -1847,7 +1848,7 @@ hairline({
  f.mount({stage:st,svg,read},f.range[1]);if(!/[?&]edit/.test(location.search))HL.tour(st,f.tour||HL.LAP)})};
  if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load',()=>setTimeout(go,0))})();
 </script>
-<script type="application/json" id="layout-data" data-keep>{"word":{"x":7,"y":-1},"side":{"x":1,"y":147},"mark":{"x":0,"y":20},"hint":{"x":0,"y":-170},"h1":{"x":0,"y":-193},"cta":{"x":0,"y":-209},"ring":{"x":0,"y":252},"ringSize":1.4,"cardSize":245,"speed":1.8,"proofGap":100,"glow":"#ffffff","glowAmt":37,"glowBlur":68,"disc":90,"cardR":24,"cardSh":5,"zoom":1.4,"blurO":3.5,"dimO":90,"h1Scale":1,"vkColor":"#356ce5","wordColor":"#ffffff","wordOp":100,"bg":"#efefef","hintSize":12,"hintTitle":"#356ce5","items":{"k2":{"x":0,"y":8,"size":82,"al":"center"},"k1":{"size":140},"logos":{"x":0,"y":40},"link":{"w":500},"proofBox":{},"proofText":{},"foot":{},"probH":{"fs":40,"al":"center","mw":671,"x":0,"y":16},"problem":{},"probLede":{"mw":1336},"probCard":{"mw":1336,"op":100},"problemBox":{"mw":1228},"probAccent":{},"probToggle":{"size":60,"x":0,"y":20},"howH":{"fs":40,"mw":934},"how":{},"probEyebrow":{"x":0,"y":10},"disc":{"y":18},"wwH":{"fs":72,"w":700},"abH":{"fs":56,"w":700},"sWhat":{"pb":160,"pt":160},"abP":{"mw":539},"wwC2p":{"fs":24},"prS3p":{},"prS2p":{},"prS1p":{},"fwH":{"w":700},"fwR1":{"fs":24},"fwR2":{"fs":24},"fwR3":{"fs":24},"sFeat":{"pt":160,"pb":160},"fwR1r":{"fs":14},"fwR2r":{"fs":14},"fwR3r":{"fs":14},"fwKpis":{},"ctH":{"fs":72,"w":700},"sProc":{"pt":160,"pb":160},"prH":{"fs":72,"w":700},"sAbout":{},"wwPill":{}}}</script>
+<script type="application/json" id="layout-data" data-keep>{"word":{"x":7,"y":-1},"side":{"x":1,"y":147},"mark":{"x":0,"y":20},"hint":{"x":0,"y":-170},"h1":{"x":0,"y":-193},"cta":{"x":0,"y":-209},"ring":{"x":0,"y":252},"ringSize":1.4,"cardSize":245,"speed":1.8,"proofGap":100,"glow":"#ffffff","glowAmt":37,"glowBlur":68,"disc":90,"cardR":24,"cardSh":5,"zoom":1.4,"blurO":3.5,"dimO":90,"h1Scale":1,"vkColor":"#356ce5","wordColor":"#ffffff","wordOp":100,"bg":"#efefef","hintSize":12,"hintTitle":"#356ce5","items":{"k2":{"x":0,"y":8,"size":82,"al":"center"},"k1":{"size":140,"fs":16,"x":0,"y":10},"logos":{"x":0,"y":40},"link":{"w":500},"proofBox":{},"proofText":{},"foot":{},"probH":{"fs":40,"al":"center","mw":671,"x":0,"y":16},"problem":{},"probLede":{"mw":1336},"probCard":{"mw":1336,"op":100},"problemBox":{"mw":1228},"probAccent":{},"probToggle":{"size":60,"x":0,"y":20},"howH":{"fs":40,"mw":934},"how":{},"probEyebrow":{"x":0,"y":10},"disc":{"y":18},"wwH":{"fs":72,"w":700},"abH":{"fs":56,"w":700},"sWhat":{"pb":160,"pt":160},"abP":{"mw":539},"wwC2p":{"fs":24},"prS3p":{},"prS2p":{},"prS1p":{},"fwH":{"w":700},"fwR1":{"fs":24},"fwR2":{"fs":24},"fwR3":{"fs":24},"sFeat":{"pt":160,"pb":160},"fwR1r":{"fs":14},"fwR2r":{"fs":14},"fwR3r":{"fs":14},"fwKpis":{},"ctH":{"fs":72,"w":700},"sProc":{"pt":160,"pb":160},"prH":{"fs":72,"w":700},"sAbout":{},"wwPill":{},"lede":{"mw":596,"html":"\u003cdiv>Building critical digital solutions,\u003cbr>from interactive content to intelligent systems.\u003c/div>"}}}</script>
 <script data-keep="">
 {
 const SRC=[...document.querySelectorAll("[data-keep]")].map(n=>n.id==="layout-data"?null:n.outerHTML);

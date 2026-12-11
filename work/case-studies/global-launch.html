@@ -234,7 +234,7 @@ th.n{text-align:right}
 .shot.half{grid-column:auto}
 .shot.tall{justify-self:center;width:min(100%,640px)}
 .shot-top{display:flex;justify-content:space-between;gap:16px;padding:14px 22px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line)}
-.shot img{display:block;width:100%;height:auto}
+.shot img,.shot video{display:block;width:100%;height:auto}
 .shot-ph{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:40px 28px;background:repeating-linear-gradient(135deg,#f6f6f6 0 14px,#f1f1f1 14px 28px)}
 .shot.half .shot-ph{min-height:300px}
 .shot-ic{width:72px;height:46px;border:2px solid #c9c9c9;border-radius:6px;position:relative;margin-bottom:10px}
@@ -245,6 +245,14 @@ th.n{text-align:right}
 .shot figcaption{padding:12px 22px;font-size:12.5px;color:var(--ink-3);border-top:1px solid var(--line)}
 @media (max-width:760px){.shots{grid-template-columns:1fr}.shot-ph{min-height:260px}.shot.half .shot-ph{min-height:220px}}
 .ins-shot{grid-column:auto}.ins-shot.wide{grid-column:1/-1}
+/* feature row: a large screenshot on the left, two decision cards stacked on the right */
+.ins-feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.ins-feature>.shot{grid-column:1;height:100%;display:flex;flex-direction:column}
+.ins-feature>.shot video,.ins-feature>.shot img{flex:1;height:100%;min-height:0;object-fit:cover}
+.ins-side{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.ins-side .ins{padding:28px}
+.ins-side .ins .big{font-size:48px;margin-bottom:14px}
+@media (max-width:860px){.ins-feature{grid-template-columns:1fr}.ins-side{grid-template-rows:none}.ins-feature>.shot video,.ins-feature>.shot img{height:auto}}
 /* routes inside an insight */
 .routes{margin-top:18px}
 .route{padding:16px 0;border-top:1px solid var(--line)}
@@ -286,7 +294,6 @@ th.n{text-align:right}
 @media (prefers-reduced-motion:reduce){.more-fab{transform:none;transition:opacity .2s}}
 .more-body>section{padding-top:88px}
 footer{padding:112px 0 40px;font-size:13px;color:var(--ink-3)}
-footer .wrap::before{content:"";display:block;border-top:1px solid var(--line-2);margin-bottom:24px}
 footer p{margin:0 0 6px;max-width:900px}
 
 /* inside the See our work wall */
@@ -366,7 +373,7 @@ footer p{margin:0 0 6px;max-width:900px}
 .vid-frame,.vid video{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#141414 center/cover no-repeat;text-decoration:none}
 .vid-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 50% 45%,#356ce533,transparent 70%),linear-gradient(180deg,#0000 55%,#0008)}
 .vid-play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#fff;color:#1c1c1c;display:grid;place-items:center;box-shadow:0 20px 50px #0006;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
-.vid-play svg{width:34px;height:34px;margin-left:5px}
+.vid-play svg{width:34px;height:34px}
 .vid-frame:hover .vid-play,.vid-frame:focus-visible .vid-play{transform:scale(1.08);background:#356ce5;color:#fff}
 .vid-frame:focus-visible{outline:3px solid #356ce5;outline-offset:4px}
 .vid-cta{position:absolute;left:28px;bottom:24px;color:#fff;font-size:15px;font-weight:600}
@@ -424,7 +431,7 @@ footer p{margin:0 0 6px;max-width:900px}
   "hero": {
     "badge": "Samsung Mobile launches",
     "eyebrow": "Content creation / Localization / Workflow automation",
-    "title": "One launch. 45 languages. 80+ websites.",
+    "title": "One launch. 45 languages.\n80+ websites.",
     "lede": "**Every Samsung flagship launch has to land everywhere at once.** The content has to be created, translated into 45 languages, quality-checked and published across more than 80 Samsung websites, on one schedule.\n**We create that content, and we built the workflow behind it**: automated screenshot capture, AI-assisted translation, streamlined authoring in Adobe Experience Manager and live progress dashboards.\n!!Every region, in every language, on launch day.!!",
     "facts": [
       {
@@ -496,7 +503,7 @@ footer p{margin:0 0 6px;max-width:900px}
     "nav": "Approach",
     "eyebrow": "Our approach",
     "title": "Automate the repetitive. Check what matters.",
-    "intro": "We kept people on the work that needs judgement and gave the repetitive steps to automation and AI.",
+    "intro": "We kept people on the work that needs judgment and gave the repetitive steps to automation and AI.",
     "steps": [
       {
         "title": "Create",
@@ -541,7 +548,13 @@ footer p{margin:0 0 6px;max-width:900px}
       {
         "bar": "Samsung / Global content",
         "title": "One story, every language",
-        "text": "Launch content shown across several languages side by side."
+        "text": "Launch content shown across several languages side by side.",
+        "video": "global-launch/process.mp4",
+        "webm": "global-launch/process.webm",
+        "mobile": {
+          "video": "global-launch/mob-process.mp4",
+          "webm": "global-launch/mob-process.webm"
+        }
       }
     ]
   },
@@ -553,26 +566,32 @@ footer p{margin:0 0 6px;max-width:900px}
     "itemLabel": "Decision",
     "items": [
       {
-        "tag": "Automate the screenshots",
-        "big": "Auto",
-        "bigNote": "screenshot capture",
-        "title": "Screenshots that capture themselves",
-        "text": "Every localized page needs product screenshots in its own language. Automated capture replaces taking them one by one.",
-        "so": "One capture process instead of one person per language."
-      },
-      {
-        "tag": "AI for speed, people for quality",
-        "big": "AI",
-        "bigNote": "first pass",
-        "title": "Fast translation that still gets checked",
-        "text": "AI and automation speed up translation and adapt text and images for each market. Every language is quality-checked before it goes live.",
-        "so": "AI drafts → people check → content goes live"
-      },
-      {
-        "shot": {
-          "bar": "Samsung / Global content",
-          "title": "The production process",
-          "text": "The automated capture and translation process, step by step."
+        "feature": {
+          "shot": {
+            "bar": "Samsung / Global content",
+            "title": "The production process",
+            "text": "The automated capture and translation process, step by step.",
+            "video": "global-launch/localization.mp4",
+            "webm": "global-launch/localization.webm"
+          },
+          "items": [
+            {
+              "tag": "Automate the screenshots",
+              "big": "Auto",
+              "bigNote": "screenshot capture",
+              "title": "Screenshots that capture themselves",
+              "text": "Every localized page needs product screenshots in its own language. Automated capture replaces taking them one by one.",
+              "so": "One capture process instead of one person per language."
+            },
+            {
+              "tag": "AI for speed, people for quality",
+              "big": "AI",
+              "bigNote": "first pass",
+              "title": "Fast translation that still gets checked",
+              "text": "AI and automation speed up translation and adapt text and images for each market. Every language is quality-checked before it goes live.",
+              "so": "AI drafts → people check → content goes live"
+            }
+          ]
         }
       },
       {
@@ -606,22 +625,6 @@ footer p{margin:0 0 6px;max-width:900px}
             "color": "#356ce5"
           }
         ]
-      },
-      {
-        "shot": {
-          "size": "half",
-          "bar": "Samsung / Global content",
-          "title": "Live progress dashboard",
-          "text": "The content management dashboard tracking languages and sites."
-        }
-      },
-      {
-        "shot": {
-          "size": "half",
-          "bar": "Samsung / Global content",
-          "title": "A published launch page",
-          "text": "A finished launch page on a Samsung website."
-        }
       }
     ]
   },
@@ -633,34 +636,33 @@ footer p{margin:0 0 6px;max-width:900px}
     "items": [
       {
         "title": "Launch content",
-        "text": "Content for Samsung Mobile flagship releases."
+        "text": "Content for Samsung Mobile flagship releases.",
+        "icon": "launch"
       },
       {
         "title": "Localization",
-        "text": "Translated and quality-checked in 45 languages."
+        "text": "Translated and quality-checked in 45 languages.",
+        "icon": "translate"
       },
       {
         "title": "Automated screenshots",
-        "text": "Product screenshots captured for every language."
+        "text": "Product screenshots captured for every language.",
+        "icon": "camera"
       },
       {
         "title": "AI-assisted translation",
-        "text": "Adaptive multilingual translation, checked before it goes live."
+        "text": "Adaptive multilingual translation, checked before it goes live.",
+        "icon": "ai"
       },
       {
         "title": "AEM authoring",
-        "text": "A streamlined way to build pages in Adobe Experience Manager."
+        "text": "A streamlined way to build pages in Adobe Experience Manager.",
+        "icon": "layout"
       },
       {
         "title": "Live dashboards",
-        "text": "Real-time progress for every market and site."
-      }
-    ],
-    "shots": [
-      {
-        "bar": "Samsung / Global content",
-        "title": "Live across Samsung websites",
-        "text": "The same launch content live on several regional Samsung sites."
+        "text": "Real-time progress for every market and site.",
+        "icon": "dashboard"
       }
     ]
   },
@@ -683,10 +685,7 @@ footer p{margin:0 0 6px;max-width:900px}
       }
     ]
   },
-  "footer": [
-    "Images are placeholders until the final Samsung captures are added.",
-    "Video: youtube.com/watch?v=7JOeHDsK93U."
-  ],
+  "footer": [],
   "prev": {
     "title": "SKS Kitchen",
     "href": "../../work/#sks"
@@ -714,6 +713,18 @@ footer p{margin:0 0 6px;max-width:900px}
 
   var LOGO = '<svg viewBox="0 0 695.58 110.12" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><path fill="#231f20" d="M162.58,2.91v104.3h-27.11V2.91H162.58Z"/><path fill="#231f20" d="M204.64,45.93L237.7,2.91h33.48l-41.37,49.38,45.24,54.92h-35.14l-35.27-45.23v45.23h-27.12V2.91h27.12V45.93Z"/><path fill="#231f20" d="M344.08,89.09h-38.74l-6.22,18.12h-28.91L309.91,2.91h29.6l39.7,104.3h-28.91L344.08,89.09ZM336.88,68.48l-12.17-34.73-12.17,34.73H336.88Z"/><path fill="#231f20" d="M470.93,107.21h-33.75l-25.87-40.12v40.12h-27.12V2.91h42.2q8.71,0,15.21,2.56t10.72,6.98,6.37,10.24,2.14,12.45q0,11.9-5.74,19.3-5.74,7.4-16.95,10.02L470.93,107.21ZM411.31,49.53h5.12q8.02,0,12.31-3.33,4.28-3.31,4.29-9.54,0-6.23-4.29-9.55-4.29-3.31-12.31-3.31h-5.12V49.53Z"/><path fill="#231f20" d="M502.47,2.91v104.3h-27.11V2.91H502.47Z"/><path fill="#231f20" d="M544.52,2.91v56.71q0,4.57.35,9.34t2.07,8.65,5.47,6.29,10.51,2.42,10.45-2.42,5.46-6.29,2.14-8.65.35-9.34V2.91h26.98v60.45q0,24.35-11.14,35.55-11.14,11.21-34.24,11.21-23.1,0-34.31-11.21-11.2-11.2-11.2-35.55V2.91H544.52Z"/><path fill="#231f20" d="M680.5,29.61q-4.42-3.6-8.85-5.33t-8.58-1.73q-5.25,0-8.57,2.49-3.32,2.49-3.32,6.5,0,2.77,1.66,4.57,1.66,1.8,4.36,3.11,2.69,1.31,6.08,2.28,3.39.97,6.71,2.08,13.28,4.43,19.44,11.82,6.15,7.41,6.15,19.3,0,8.03-2.69,14.53-2.7,6.5-7.89,11.13-5.19,4.64-12.73,7.2-7.54,2.55-17.08,2.56-19.78,0-36.66-11.76l11.62-21.86q6.09,5.39,12.04,8.02,5.94,2.63,11.75,2.63,6.64,0,9.9-3.04,3.24-3.04,3.25-6.92,0-2.35-.83-4.08-.83-1.73-2.77-3.18-1.94-1.45-5.05-2.7-3.11-1.24-7.54-2.77-5.26-1.65-10.31-3.66-5.05-2-8.99-5.33-3.94-3.32-6.36-8.37-2.42-5.04-2.42-12.79,0-7.75,2.56-14.04,2.56-6.3,7.19-10.79,4.64-4.5,11.35-6.99Q650.62,0,658.93,0q7.74,0,16.18,2.14,8.44,2.15,16.19,6.3L680.5,29.61Z"/><polygon fill="#231f20" points="0 2.91 41.32 2.91 81.29 71.98 59.61 107.21 0 2.91"/><polygon fill="#557eee" points="68.34 2.91 119.9 2.91 93.66 48.26 93.66 18.25 68.34 2.91"/></svg>';
   var DOCICON = '<svg viewBox="0 0 20 20" fill="none" stroke="#356ce5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h6.5L15 6v11.5H5z"/><path d="M11.5 2.5V6H15"/><path d="M7.5 14v-2.5M10 14V9.5M12.5 14v-3.5"/></svg>';
+  /* line icons for cards: set "icon" on an item to one of these names; anything else falls back to the report icon */
+  var ICONS = {
+    launch: '<path d="M10 2.5c2.6 1.6 4 4.3 4 7.6v3.4H6v-3.4c0-3.3 1.4-6 4-7.6z"/><circle cx="10" cy="8.5" r="1.6"/><path d="M6 11.5l-2.5 2.5v2h2.5M14 11.5l2.5 2.5v2H14M8.5 16.5l1.5 1.5 1.5-1.5"/>',
+    translate: '<path d="M2.5 4.5h8M6.5 2.5v2M4.2 4.5c.6 2.6 2.4 4.7 4.8 5.8M8.8 4.5c-.6 2.6-2.4 4.7-4.8 5.8"/><path d="M10.5 17.5l3-7.5 3 7.5M11.6 15h3.8"/>',
+    camera: '<path d="M3 6.5h3l1.5-2h5l1.5 2h3v9.5H3z"/><circle cx="10" cy="11" r="2.8"/>',
+    ai: '<path d="M8.5 3.5l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4z"/><path d="M15 11.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+    layout: '<rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><path d="M2.5 7h15M8 7v9.5M10.5 10h4.5M10.5 13h3"/>',
+    dashboard: '<rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><path d="M5.5 13.5l3-3.5 2.5 2 3.5-4.5"/><circle cx="14.5" cy="7.5" r=".6"/>'
+  };
+  function icon(name) {
+    return ICONS[name] ? '<svg viewBox="0 0 20 20" fill="none" stroke="#356ce5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>' : DOCICON;
+  }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -919,12 +930,28 @@ footer p{margin:0 0 6px;max-width:900px}
   /* ---------- Screenshots: an image when src is set, otherwise a labelled placeholder frame ---------- */
   function shot(x, n) {
     var cls = 'shot' + (x.size ? ' ' + x.size : '');
-    var body = x.src
+    var media = x.src || x.video;
+    var body = x.video
+      ? '<video' + (x.poster ? ' poster="' + esc(x.poster) + '"' : '') + ' autoplay muted loop playsinline preload="auto" aria-label="' + esc(x.title || '') + '" data-vi="' + (VIDS.push(x) - 1) + '">' + vidSrcs(x, PHONE.matches) + '</video>'
+      : x.src
       ? '<img src="' + esc(x.src) + '" alt="' + esc(x.title || '') + '" loading="lazy" decoding="async">'
       : '<div class="shot-ph"><span class="shot-ic" aria-hidden="true"></span><span class="shot-lab">Screenshot placeholder</span><b>' + esc(x.title || '') + '</b>' + (x.text ? '<span class="shot-txt">' + esc(x.text) + '</span>' : '') + '</div>';
-    return '<figure class="' + cls + '">' + (x.src ? '' : '<div class="shot-top"><span>' + esc(x.bar || '') + '</span><span>' + (x.n ? esc(x.n) : 'Screenshot ' + pad(n)) + '</span></div>') + body +
+    return '<figure class="' + cls + '">' + (media ? '' : '<div class="shot-top"><span>' + esc(x.bar || '') + '</span><span>' + (x.n ? esc(x.n) : 'Screenshot ' + pad(n)) + '</span></div>') + body +
       (x.caption ? '<figcaption>' + esc(x.caption) + '</figcaption>' : '') + '</figure>';
   }
+  /* videos in screenshot slots: WebM first, MP4 for browsers without WebM; phones get x.mobile when it is set */
+  var VIDS = [], PHONE = matchMedia('(max-width:640px)');
+  function vidSrcs(x, phone) {
+    var w = phone && x.mobile ? x.mobile : x;
+    return (w.webm ? '<source src="' + esc(w.webm) + '" type="video/webm">' : '') + '<source src="' + esc(w.video) + '" type="video/mp4">';
+  }
+  var swapVids = function () {
+    [].forEach.call(document.querySelectorAll('video[data-vi]'), function (v) {
+      var x = VIDS[+v.getAttribute('data-vi')]; if (!x || !x.mobile) return;
+      v.innerHTML = vidSrcs(x, PHONE.matches); v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  };
+  if (PHONE.addEventListener) PHONE.addEventListener('change', swapVids); else if (PHONE.addListener) PHONE.addListener(swapVids);
   var shotN = 0;
   function shots(list) {
     if (!list || !list.length) return '';
@@ -1070,7 +1097,7 @@ footer p{margin:0 0 6px;max-width:900px}
   if (h) {
     out.push('<section class="hero" style="padding-top:88px"><div class="wrap">' +
       (h.badge ? '<div class="nda"><i></i>' + esc(h.badge) + '</div>' : '') +
-      '<p class="eyebrow">' + esc(h.eyebrow) + '</p><h1>' + esc(h.title) + '</h1><p class="lede">' + String(h.lede).split('\n').map(function (x) { return '<span class="lp">' + esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/!!(.+?)!!/g, '<strong class="blue">$1</strong>') + '</span>'; }).join('') + '</p>' +
+      '<p class="eyebrow">' + esc(h.eyebrow) + '</p><h1>' + lines(h.title) + '</h1><p class="lede">' + String(h.lede).split('\n').map(function (x) { return '<span class="lp">' + esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/!!(.+?)!!/g, '<strong class="blue">$1</strong>') + '</span>'; }).join('') + '</p>' +
       (h.link ? '<a class="live" href="' + esc(h.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(h.link.label) + ' <span aria-hidden="true">&#8599;</span></a>' : '') +
       (h.facts ? '<dl class="meta" style="--n:' + h.facts.length + '">' + h.facts.map(function (f) { return '<div><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>'; }).join('') + '</dl>' : '') +
       (D.outcome ? outcomeBlock(D.outcome) : '') +
@@ -1101,7 +1128,8 @@ footer p{margin:0 0 6px;max-width:900px}
     (a.scope ? '<div class="scope">' + a.scope.map(function (s) { return '<span class="chip"><b>' + esc(s.value) + '</b> ' + esc(s.label) + '</span>'; }).join('') + '</div>' : '')));
 
   var ins = D.insights;
-  if (ins) { var nI = 0; put('insights', section('insights', head(ins) + '<div class="insights">' + ins.items.map(function (it) {
+  if (ins) { var nI = 0; put('insights', section('insights', head(ins) + '<div class="insights">' + ins.items.map(function insItem(it) {
+    if (it.feature) return '<div class="ins-feature">' + shot(it.feature.shot, shotN++) + '<div class="ins-side">' + it.feature.items.map(insItem).join('') + '</div></div>';
     if (it.shot) return '<div class="ins-shot' + (it.shot.size === 'half' ? '' : ' wide') + '">' + shot(it.shot, shotN++) + '</div>';
     var ch = it.chart ? (it.chart.type === 'stack' ? stack(it.chart) : it.chart.type === 'pair' ? pair(it.chart) : '') : '';
     return '<article class="panel ins' + (it.wide ? ' wide' : '') + '"><span class="tag">' + esc(ins.itemLabel || 'Insight') + ' ' + pad(nI++) + ' / ' + esc(it.tag) + '</span>' +
@@ -1123,7 +1151,7 @@ footer p{margin:0 0 6px;max-width:900px}
 
   var dv = D.deliverables;
   if (dv) put('deliverables', section('deliverables', head(dv) + '<div class="deliv">' + dv.items.map(function (x) {
-    return '<div class="panel doc"><div class="ico">' + DOCICON + '</div><h3>' + esc(x.title) + '</h3><p>' + esc(x.text) + '</p></div>';
+    return '<div class="panel doc"><div class="ico">' + icon(x.icon) + '</div><h3>' + esc(x.title) + '</h3><p>' + esc(x.text) + '</p></div>';
   }).join('') + '</div>'));
 
   var sy = D.system;
@@ -1348,9 +1376,11 @@ footer p{margin:0 0 6px;max-width:900px}
   /* hero: words of the title rise out of a mask, then the rest settles in */
   var h1 = document.querySelector('.hero h1');
   if (h1) {
-    h1.innerHTML = h1.textContent.split(' ').map(function (w) {
-      return '<span class="w"><span>' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span></span>';
-    }).join(' ');
+    h1.innerHTML = h1.innerText.split('\n').map(function (ln) {
+      return ln.split(' ').filter(Boolean).map(function (w) {
+        return '<span class="w"><span>' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span></span>';
+      }).join(' ');
+    }).join('<br>');
   }
   var tl = g.timeline({ defaults: { ease: E } });
   tl.from('.top', { y: -20, autoAlpha: 0, duration: .6 })
@@ -1390,7 +1420,7 @@ footer p{margin:0 0 6px;max-width:900px}
   function animateSection(sec) {
     var head = sec.querySelector('.sec-head');
     if (head) rise($$('.eyebrow, h2, p', head), head, { stagger: .07 });
-    rise($$('.steps>.step, .insights>.ins, .actions>.act, .deliv>.doc, .kpis>.kpi, .foryou>.panel, .two>.panel', sec), null, { stagger: .09 });
+    rise($$('.steps>.step, .insights>.ins, .ins-side>.ins, .actions>.act, .deliv>.doc, .kpis>.kpi, .foryou>.panel, .two>.panel', sec), null, { stagger: .09 });
     var sc = sec.querySelector('.scope');
     if (sc) rise($$('.chip', sc), sc, { y: 12, duration: .5, stagger: .04 });
     $$('.ins .big, .kpi .k-val, .act .n, .callout .num', sec).forEach(countUp);
