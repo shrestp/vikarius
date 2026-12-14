@@ -1,9 +1,10 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Case Study</title>
+<title>LG SKS Kitchen on StanbyME: case study</title>
 <meta name="claude:search" content="A long-form client case study page: light Vikarius layout with a before/after results figure, KPI tiles, challenge, approach steps, insight cards with small charts, a release-by-release bar chart, action items, reports and an automated system loop. Content comes from one JSON block so new case studies reuse the same flow.">
 <meta name="description" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -404,6 +405,120 @@ footer p{margin:0 0 6px;max-width:900px}
 [data-theme=dark] #system{background:#141414;box-shadow:0 0 0 1px #ffffff0d}
 [data-theme=dark] .outcome{box-shadow:0 24px 60px -28px #4a7bec88}
 [data-theme=dark] .totop svg{color:#111}
+
+/* hero.layout "split": headline + intro on the left, project facts stacked on the right */
+.hero-split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:72px;align-items:end}
+.hero-split .lede{margin-bottom:0;font-size:16px}
+.hero-split h1{font-size:32px;line-height:1.15;letter-spacing:-.03em;margin-bottom:18px}
+.hero-split .meta{grid-template-columns:1fr;gap:22px;margin:0}
+.hero-split .meta>div:first-child{border-top:0;padding-top:0}
+@media (max-width:860px){.hero-split{grid-template-columns:1fr;gap:40px}.hero-split .meta{grid-template-columns:1fr 1fr;gap:24px}}
+@media (max-width:480px){.hero-split .meta{grid-template-columns:1fr;gap:16px}}
+
+/* clean style (page.style:"clean"): Prajesh's Figma redesign, frame 49:2 */
+.hero-img{margin:0 0 80px;border-radius:24px;overflow:hidden;box-shadow:0 46px 19px #00000003,0 26px 16px #00000005,0 12px 12px #00000008,0 3px 6px #0000000a}
+.hero-img img{display:block;width:100%;aspect-ratio:1160/400;object-fit:cover}
+[data-style=clean] h1,[data-style=clean] h2,[data-style=clean] h3{font-weight:700;color:#000;letter-spacing:-.01em}
+[data-style=clean] .hero{padding-top:48px!important;padding-bottom:0}
+[data-style=clean] .nda,[data-style=clean] .hero-main>.eyebrow{display:none}
+[data-style=clean] .hero-split h1{font-size:32px;line-height:39px;max-width:373px;margin-bottom:24px;letter-spacing:-.01em}
+[data-style=clean] .hero-split .lede{font-size:16px;line-height:24px;max-width:570px}
+[data-style=clean] .lede .lp+.lp{margin-top:24px}
+[data-style=clean] .lede strong{font-weight:700;color:#000}
+[data-style=clean] .lede strong.blue{color:#2856e2}
+[data-style=clean] .hero-split .meta{gap:16px}
+[data-style=clean] .hero-split .meta>div{border-top:1px solid #0000001a;padding-top:16px}
+[data-style=clean] .hero-split .meta>div:first-child{border-top:0;padding-top:0}
+[data-style=clean] .meta dt{font-size:12px;font-weight:700;letter-spacing:.06em;color:#00000040;margin-bottom:6px}
+[data-style=clean] .meta dd{font-size:14px;line-height:24px;color:#000000a6}
+@media (min-width:861px){
+[data-style=clean] .hero-split{grid-template-columns:minmax(0,373px) minmax(0,570px);justify-content:space-between;gap:48px}
+[data-style=clean] .hero-split .hero-main{order:2}
+[data-style=clean] .hero-split .meta{order:1}
+[data-style=clean] .res-list{grid-template-columns:repeat(3,minmax(0,275px));justify-content:space-between}
+[data-style=clean] .ins.wide{grid-column:auto}
+}
+[data-style=clean] .outcome{margin-top:80px;border-radius:24px;padding:48px;box-shadow:0 46px 19px #356ce503,0 26px 16px #356ce50d,0 12px 12px #356ce517,0 3px 6px #356ce51a}
+[data-style=clean] .outcome::after{display:none}
+[data-style=clean] .outcome .eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;color:#a9b8f6;margin-bottom:28px}
+[data-style=clean] .outcome h2{font-size:40px;line-height:47px;font-weight:700;letter-spacing:-.01em;color:#fff}
+[data-style=clean] .res-list{margin-top:40px}
+[data-style=clean] .res-list div{border-top-color:#ffffff59}
+[data-style=clean] .res-list b{font-size:16px;font-weight:700;letter-spacing:0;margin-bottom:12px}
+[data-style=clean] .res-list span{display:block;font-size:14px;line-height:1.3;color:#eef0fd}
+[data-style=clean] section{padding-top:80px}
+[data-style=clean] .sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:570px;margin-bottom:40px}
+[data-style=clean] .sec-head>div{display:flex;flex-direction:column;gap:24px}
+[data-style=clean] .sec-head .eyebrow{font-size:14px;line-height:20px;font-weight:700;letter-spacing:.02em;color:#00000073;margin:0}
+[data-style=clean] .sec-head h2{font-size:32px;line-height:39px}
+[data-style=clean] .sec-head p{font-size:16px;line-height:24px;color:#000000a6;max-width:570px}
+[data-style=clean] .panel{background:#fafafa;box-shadow:none;border-radius:24px;padding:32px}
+[data-style=clean] .two,[data-style=clean] .insights,[data-style=clean] .steps,[data-style=clean] .shots{gap:20px}
+[data-style=clean] #challenge .panel h3{font-size:24px;line-height:29px;margin-bottom:24px!important}
+[data-style=clean] #challenge .panel p{font-size:16px;line-height:24px;color:#000000a6;margin:0 0 24px}
+[data-style=clean] #challenge .panel p:last-child{margin:0}
+[data-style=clean] .qlist li{padding:16px 0 16px 40px;font-size:16px;line-height:24px;color:#000000a6}
+[data-style=clean] .qlist li:first-child{padding-top:0}
+[data-style=clean] .qlist li:last-child{padding-bottom:0}
+[data-style=clean] .qlist li::before{content:"";top:16px;width:24px;height:24px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300000073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E") center/24px no-repeat}
+[data-style=clean] .qlist li:first-child::before{top:0}
+[data-style=clean] section>.wrap>.shots{margin-top:80px}
+[data-style=clean] .shot{border-radius:24px;box-shadow:0 46px 19px #00000003,0 26px 16px #00000005,0 12px 12px #00000008,0 3px 6px #0000000a}
+[data-style=clean] .shot img{aspect-ratio:1160/600;object-fit:cover}
+[data-style=clean] .step{padding:24px;min-height:275px}
+[data-style=clean] .step::before{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-.02em;margin:0 0 54px}
+[data-style=clean] .step h3{font-size:24px;line-height:29px;margin:0 0 24px}
+[data-style=clean] .step p{font-size:16px;line-height:24px}
+[data-style=clean] .ins .tag{font-size:16px;line-height:19px;font-weight:700;letter-spacing:0;text-transform:none;color:#00000073;margin-bottom:40px}
+[data-style=clean] .ins .big{font-size:64px;line-height:47px;font-weight:700;color:#000;letter-spacing:-.03em;margin:0 0 24px}
+[data-style=clean] .ins .big small{font-size:16px;line-height:19px;font-weight:400;letter-spacing:0;color:#00000073}
+[data-style=clean] .ins h3{font-size:24px;line-height:29px;margin-bottom:16px}
+[data-style=clean] .ins p{font-size:16px;line-height:24px;color:#000000a6;margin:0}
+[data-style=clean] .ins .so{margin-top:24px;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:inset 4px 0 0 var(--blue);font-size:16px;line-height:24px;color:#000000a6}
+[data-style=clean] .ins .scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0 0}
+[data-style=clean] .ins .chip{display:block;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:inset 4px 0 0 var(--blue);font-size:16px;line-height:24px;color:#000000a6}
+[data-style=clean] .ins .chip i{display:none}
+[data-style=clean] .ins .chip b{display:block;color:#000;font-weight:700;margin-bottom:8px}
+[data-style=clean] .ins-shot.wide{margin:60px 0}
+[data-style=clean] .deliv,[data-style=clean] .foryou{gap:20px}
+[data-style=clean] .doc{gap:0}
+[data-style=clean] .doc .ico{width:48px;height:48px;border-radius:14px;margin-bottom:40px}
+[data-style=clean] .doc .ico svg{width:22px;height:22px}
+[data-style=clean] .doc h3,[data-style=clean] .foryou h3{font-size:24px;line-height:29px;margin:0 0 16px}
+[data-style=clean] .doc p,[data-style=clean] .foryou p{font-size:16px;line-height:24px;color:#000000a6;margin:0}
+[data-style=clean] .foryou .fy-n{font-size:40px;line-height:48px;font-weight:700;letter-spacing:-.02em;margin-bottom:54px}
+[data-style=clean] .shot.tall{width:min(100%,760px)}[data-style=clean] .shot+.shot.tall{margin-top:60px}
+@media (max-width:640px){[data-style=clean] .foryou .fy-n{margin-bottom:24px}[data-style=clean] .doc .ico{margin-bottom:24px}}
+@media (max-width:860px){[data-style=clean] .hero-split{gap:40px}[data-style=clean] .outcome h2{font-size:30px;line-height:36px}[data-style=clean] .step{min-height:0}[data-style=clean] .step::before{margin-bottom:24px}[data-style=clean] .ins-shot.wide{margin:40px 0}}
+@media (max-width:640px){.hero-img{margin-bottom:48px}.hero-img img{aspect-ratio:16/10}[data-style=clean] .outcome{padding:28px 22px}[data-style=clean] .outcome h2{font-size:26px;line-height:32px}[data-style=clean] .panel{padding:24px}[data-style=clean] .ins .big{font-size:48px;line-height:40px}[data-style=clean] .ins .scope{grid-template-columns:1fr;gap:12px}[data-style=clean] section{padding-top:64px}[data-style=clean] section>.wrap>.shots{margin-top:48px}}
+
+[data-style=clean] .shot.tall img{aspect-ratio:auto}
+[data-style=clean] .shot.tall+.shot{margin-top:40px}
+@media (min-width:861px){[data-style=clean] .ins.wide{grid-column:1/-1}}
+
+/* clean style: smaller big decision number (Prajesh, 2026-12-14) */
+[data-style=clean] .ins .big{font-size:44px;line-height:48px;letter-spacing:-.02em;margin-bottom:20px}
+@media (max-width:640px){[data-style=clean] .ins .big{font-size:36px;line-height:40px}}
+
+/* clean style, dark theme */
+[data-theme=dark][data-style=clean] h1,[data-theme=dark][data-style=clean] h2,[data-theme=dark][data-style=clean] h3,[data-theme=dark][data-style=clean] .lede strong,[data-theme=dark][data-style=clean] .ins .big,[data-theme=dark][data-style=clean] .ins .chip b{color:var(--ink)}
+[data-theme=dark][data-style=clean] .panel{background:var(--card)}
+[data-theme=dark][data-style=clean] .hero-split .lede,[data-theme=dark][data-style=clean] .meta dd,[data-theme=dark][data-style=clean] .sec-head p,[data-theme=dark][data-style=clean] #challenge .panel p,[data-theme=dark][data-style=clean] .qlist li,[data-theme=dark][data-style=clean] .ins p,[data-theme=dark][data-style=clean] .doc p,[data-theme=dark][data-style=clean] .foryou p,[data-theme=dark][data-style=clean] .step p{color:var(--ink-2)}
+[data-theme=dark][data-style=clean] .meta dt,[data-theme=dark][data-style=clean] .sec-head .eyebrow,[data-theme=dark][data-style=clean] .ins .tag,[data-theme=dark][data-style=clean] .ins .big small{color:var(--ink-3)}
+[data-theme=dark][data-style=clean] .hero-split .meta>div{border-top-color:var(--line-2)}
+[data-theme=dark][data-style=clean] .ins .so,[data-theme=dark][data-style=clean] .ins .chip{background:var(--card-2);color:var(--ink-2)}
+[data-theme=dark][data-style=clean] .qlist li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E")}
+[data-theme=dark][data-style=clean] .outcome h2{color:#fff}
+/* clean style, dark theme: depth from hairlines and glow instead of light-mode drop shadows */
+[data-theme=dark][data-style=clean] .panel{box-shadow:inset 0 0 0 1px #ffffff0f}
+[data-theme=dark][data-style=clean] .shot{box-shadow:0 0 0 1px #ffffff14}
+[data-theme=dark][data-style=clean] .outcome{box-shadow:0 24px 60px -28px #4a7bec88}
+[data-theme=dark][data-style=clean] .meta dt{color:var(--ink-4)}
+[data-theme=dark][data-style=clean] .ins .so,[data-theme=dark][data-style=clean] .ins .chip{background:var(--card-2);box-shadow:inset 4px 0 0 var(--blue),inset 0 0 0 1px #ffffff0a}
+[data-theme=dark][data-style=clean] .doc .ico{background:#4a7bec1f}
+[data-theme=dark][data-style=clean] .ins-shot img{aspect-ratio:auto}
+
+[data-theme=dark] .hero-img{box-shadow:0 0 0 1px #ffffff14}
 </style>
 </head>
 <body>
@@ -418,9 +533,16 @@ footer p{margin:0 0 6px;max-width:900px}
     "title": "LG SKS Kitchen on StanbyME: case study",
     "description": "Building an interactive SKS Kitchen showroom on an LG StanbyME for a live trade show: tuned for a modest device, a weak connection and offline sign-ups.",
     "brand": "Vikarius",
-    "brandHref": "../../work/#sks"
+    "brandHref": "../../work/#sks",
+    "style": "clean",
+    "theme": "dark"
   },
   "hero": {
+    "layout": "split",
+    "image": {
+      "src": "sks/banner-2x.webp",
+      "alt": "The SKS Kitchen showroom on a tablet, showing the 30-inch Combi Wall Oven"
+    },
     "badge": "Live at a trade show",
     "eyebrow": "Interactive experience / Trade show",
     "title": "A kitchen showroom on one screen, built for a show floor",
@@ -606,8 +728,8 @@ footer p{margin:0 0 6px;max-width:900px}
     "href": "../../case-studies/kumho/"
   },
   "next": {
-    "title": "Samsung Global Content",
-    "href": "../../case-studies/samsung-global-content/"
+    "title": "D-Tree",
+    "href": "../../case-studies/d-tree/"
   }
 }
 </script>
@@ -834,7 +956,7 @@ footer p{margin:0 0 6px;max-width:900px}
   function shot(x, n) {
     var cls = 'shot' + (x.size ? ' ' + x.size : '');
     var body = x.src
-      ? '<img src="' + esc(x.src) + '" alt="' + esc(x.title || '') + '" loading="lazy" decoding="async">'
+      ? '<img src="' + esc(x.src) + '" alt="' + esc(x.title || '') + '"' + (x.pos ? ' style="object-position:' + esc(x.pos) + '"' : '') + ' loading="lazy" decoding="async">'
       : '<div class="shot-ph"><span class="shot-ic" aria-hidden="true"></span><span class="shot-lab">Screenshot placeholder</span><b>' + esc(x.title || '') + '</b>' + (x.text ? '<span class="shot-txt">' + esc(x.text) + '</span>' : '') + '</div>';
     return '<figure class="' + cls + '">' + (x.src ? '' : '<div class="shot-top"><span>' + esc(x.bar || '') + '</span><span>' + (x.n ? esc(x.n) : 'Screenshot ' + pad(n)) + '</span></div>') + body +
       (x.caption ? '<figcaption>' + esc(x.caption) + '</figcaption>' : '') + '</figure>';
@@ -965,6 +1087,7 @@ footer p{margin:0 0 6px;max-width:900px}
   /* ---------- Page ---------- */
   var P = D.page || {}, out = [], more = [];
   if (P.theme) document.documentElement.setAttribute('data-theme', P.theme);
+  if (P.style) document.documentElement.setAttribute('data-style', P.style);
   var MORE = P.more || [];
   function put(k, html) {
     var sh = D[k] && D[k].shots ? shots(D[k].shots) : '';
@@ -984,9 +1107,13 @@ footer p{margin:0 0 6px;max-width:900px}
   if (h) {
     out.push('<section class="hero" style="padding-top:88px"><div class="wrap">' +
       (h.badge ? '<div class="nda"><i></i>' + esc(h.badge) + '</div>' : '') +
+      (h.image ? '<figure class="hero-img"><img src="' + esc(h.image.src) + '" alt="' + esc(h.image.alt || '') + '" decoding="async"></figure>' : '') +
+      (h.layout === 'split' ? '<div class="hero-split"><div class="hero-main">' : '') +
       '<p class="eyebrow">' + esc(h.eyebrow) + '</p><h1>' + esc(h.title) + '</h1><p class="lede">' + String(h.lede).split('\n').map(function (x) { return '<span class="lp">' + esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/!!(.+?)!!/g, '<strong class="blue">$1</strong>') + '</span>'; }).join('') + '</p>' +
       (h.link ? '<a class="live" href="' + esc(h.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(h.link.label) + ' <span aria-hidden="true">&#8599;</span></a>' : '') +
+      (h.layout === 'split' ? '</div>' : '') +
       (h.facts ? '<dl class="meta" style="--n:' + h.facts.length + '">' + h.facts.map(function (f) { return '<div><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>'; }).join('') + '</dl>' : '') +
+      (h.layout === 'split' ? '</div>' : '') +
       (D.outcome ? outcomeBlock(D.outcome) : '') +
       (h.video ? videoCard(h.video) : '') +
       (h.shot ? shots([h.shot]) : '') +
@@ -1402,3 +1529,5 @@ footer p{margin:0 0 6px;max-width:900px}
 </script>
 </body>
 </html>
+
+</body></html>
