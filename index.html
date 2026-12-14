@@ -1,7 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 artifact-sync,artifact-local{display:contents}
 artifact-sync,artifact-local{display:contents}
-artifact-sync,artifact-local{display:contents}</style></head><body><title data-keep="">Vikarius Orbit Hero</title>
+artifact-sync,artifact-local{display:contents}</style></head><body><title data-keep="">VIKARIUS</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 80'%3E%3Cstyle%3E.a%7Bfill:#1c1c1c%7D%40media(prefers-color-scheme:dark)%7B.a%7Bfill:#fff%7D%7D%3C/style%3E%3Cpolygon class='a' points='1.5 2.1 31.4 2.1 60.3 52 44.6 77.5 1.5 2.1'/%3E%3Cpolygon fill='#557eee' points='50.9 2.1 88.2 2.1 69.2 34.9 69.2 13.2 50.9 2.1'/%3E%3C/svg%3E">
 <meta data-keep="" name="claude:viewport-fit-sides" content="cover">
 <link data-keep="" rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Jost:wght@700&amp;display=swap" rel="stylesheet" data-keep="">
@@ -581,7 +582,7 @@ html.cs-lock,html.cs-lock body{overflow:hidden}
 @media(max-width:820px){.fw-lead{grid-template-columns:1fr}.fw-kpis{grid-template-columns:1fr 1fr}.fw-row{grid-template-columns:1fr;gap:14px}.fw-n{display:none}.fw-img{display:block;border-radius:14px;overflow:hidden;aspect-ratio:16/10}.fw-img img{width:100%;height:100%;object-fit:cover;display:block}.fw-r{text-align:left}.fw-foot{justify-content:flex-start}}
 .ww{background:#0e0e10}
 .ww-pill{display:inline-block;font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7da2ff;border:1px solid #ffffff1f;border-radius:999px;padding:11px 18px;margin:0 0 40px}
-.ww-h{margin:0;font:500 clamp(32px,7.4vw,112px)/1 Inter,sans-serif;letter-spacing:-.05em;color:#fff}
+.ww-h{margin:0;font:500 clamp(32px,7.4vw,112px)/1 Inter,sans-serif;letter-spacing:-.05em;color:#fff}@media(max-width:760px){.ww-h>span[style*="nowrap"]{white-space:normal!important}}
 .ww-v{display:inline-block;color:#557eee;transition:opacity .35s,filter .35s,transform .35s}
 .ww-v.out{opacity:0;filter:blur(6px);transform:translateY(8px)}
 .ww-lede{margin:28px 0 0;max-width:56ch;color:#ffffff8c;font-size:clamp(17px,1.4vw,20px);line-height:1.55}
@@ -619,7 +620,7 @@ el.addEventListener('click',()=>{go();el.classList.add('out');q(()=>el.classList
 <button data-keep="" class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
 <div data-keep="" class="menu" id="menu" aria-hidden="true">
   <ul>
-    <li><a href="work/" target="_blank" rel="noopener"><small>01</small>Work</a></li>
+    <li><a href="work/"><small>01</small>Work</a></li>
     <li><a href="about/"><small>02</small>About</a></li>
     <li><a href="#contact"><small>03</small>Contact</a></li>
   </ul>
@@ -720,7 +721,7 @@ requestAnimationFrame(loop)})();</script>
       <div class="cs-intro">
         <p class="cs-eb" data-edit="csEb" data-label="Contact eyebrow">Contact</p>
         <h2 id="cs-h" class="cs-h" data-edit="csH" data-label="Contact heading">Where is your business stuck?</h2>
-        <p class="cs-p" data-edit="csP" data-label="Contact text">Tell us in a few lines. We'll reply with where AI could help, or tell you honestly if it can't.</p>
+        <p class="cs-p" data-edit="csP" data-label="Contact text">Tell us in a few lines. We’ll reply with where AI could help, or tell you honestly if it can’t.</p>
         <div class="cs-info" data-edit="csInfo" data-label="Contact details">
           <div class="cs-i"><span>Email:</span><a href="mailto:info@sjdesignstudio.com">info@sjdesignstudio.com</a></div>
           <div class="cs-i"><span>Phone:</span><a href="tel:+14695620330">+1 469 562 0330</a></div>
@@ -751,10 +752,10 @@ requestAnimationFrame(loop)})();</script>
     </div>
   </div>
 </div>
-<script data-keep="" id="cs-js">(()=>{const cs=document.getElementById('cs');if(!cs)return;const sheet=cs.querySelector('.cs-sheet'),form=cs.querySelector('.cs-form'),done=cs.querySelector('.cs-done');let back=null;
+<script data-keep="" id="cs-js">(()=>{const cs=document.getElementById('cs');if(!cs)return;cs.inert=true;const sheet=cs.querySelector('.cs-sheet'),form=cs.querySelector('.cs-form'),done=cs.querySelector('.cs-done');let back=null;
 const ed=()=>document.body.classList.contains('editing');
-const open=()=>{back=document.activeElement;cs.classList.add('open');cs.setAttribute('aria-hidden','false');document.documentElement.classList.add('cs-lock');sheet.scrollTop=0;setTimeout(()=>{const f=form.querySelector('input');if(f&&!form.hidden)f.focus({preventScroll:true})},700)};
-const close=()=>{cs.classList.remove('open');cs.setAttribute('aria-hidden','true');document.documentElement.classList.remove('cs-lock');if(back&&back.focus)back.focus({preventScroll:true})};
+const open=()=>{back=document.activeElement;cs.classList.add('open');cs.inert=false;cs.setAttribute('aria-hidden','false');document.documentElement.classList.add('cs-lock');sheet.scrollTop=0;setTimeout(()=>{const f=form.querySelector('input');if(f&&!form.hidden)f.focus({preventScroll:true})},700)};
+const close=()=>{cs.classList.remove('open');cs.inert=true;cs.setAttribute('aria-hidden','true');document.documentElement.classList.remove('cs-lock');if(back&&back.focus)back.focus({preventScroll:true})};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-edit="ctBtn"],a[href="#consult"]');if(!a||ed())return;e.preventDefault();e.stopPropagation();open()},true);
 cs.addEventListener('click',e=>{if(e.target.closest('[data-cs-close]'))close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cs.classList.contains('open'))close()});
