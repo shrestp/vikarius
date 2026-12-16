@@ -63,6 +63,10 @@ body.loading .navblur,body.open .navblur,body.menu-open .navblur{opacity:0}
  .ready .cell::after{opacity:1!important;background:linear-gradient(transparent 45%,rgba(8,10,16,.72))!important}
  body.open .cell .cap,body.loading .cell .cap,body.open .cell::after{opacity:0!important}
  body:not(.open):not(.loading) .frame .lab,body:not(.open):not(.loading) .cross{display:none}
+}
+@media(max-width:700px){
+ .cell{border-radius:calc(16px*var(--iz,1))}
+ body.shrink .detail{border-radius:20px}
  body.veil .ready .cell.sel>.thumb{scale:1}
 }
 /* hovered card: a dark veil so its labels read clearly */
@@ -313,8 +317,8 @@ function measure(){VW=innerWidth;VH=innerHeight;const ph=VW<=700;cw=ph?VW:.99*VW
  canvas.querySelectorAll('.cell').forEach((el,i)=>{el.style.width=cw+'px';el.style.height=ch+'px';const q=pos(i);el.style.left=q.c*(cw+G)+'px';el.style.top=q.r*(ch+G)+'px'});
  place(false)}
 /* grid offset: the wall is centred across the width; vertically it follows the focused row, kept inside the screen */
-function gridT(){const gw=(COLS*cw+(COLS-1)*G)*Z,gh=(ROWS*ch+(ROWS-1)*G)*Z,top=VW<=700?24:96,bot=VW<=700?24:40,q={r:Math.min(arow,ROWS-1)};
- const tx=(VW-gw)/2;let ty;if(gh<=VH-top-bot)ty=top+(VH-top-bot-gh)/2;else{ty=VH/2-(q.r*(ch+G)+ch/2)*Z;if(VW>700)ty=Math.min(top,Math.max(VH-bot-gh,ty))}return{tx,ty}}
+let SY=0;function gridT(){const gw=(COLS*cw+(COLS-1)*G)*Z,gh=(ROWS*ch+(ROWS-1)*G)*Z,top=VW<=700?92:96,bot=VW<=700?24:40,q={r:Math.min(arow,ROWS-1)};
+ const tx=(VW-gw)/2;let ty;if(VW<=700){const mx=Math.max(0,gh-(VH-top-bot));SY=Math.max(0,Math.min(mx,SY));ty=top-SY}else if(gh<=VH-top-bot)ty=top+(VH-top-bot-gh)/2;else{ty=VH/2-(q.r*(ch+G)+ch/2)*Z;if(VW>700)ty=Math.min(top,Math.max(VH-bot-gh,ty))}return{tx,ty}}
 function tileXY(i){const{tx,ty}=gridT(),q=pos(i);return{x:tx+(q.c*(cw+G)+cw/2)*Z,y:ty+(q.r*(ch+G)+ch/2)*Z}}
 function place(anim,zoom){const q=pos(sel),cx=q.c*(cw+G)+cw/2,cy=q.r*(ch+G)+ch/2;
  canvas.className='canvas'+(anim?(zoom?' zoom':' pan'):'');body.classList.toggle('zooming',!!(anim&&zoom));
@@ -387,6 +391,7 @@ frame.addEventListener('click',e=>{if(e.target.closest('#infoBtn')){body.classLi
 /* input: wheel, drag, keys */
 let acc=0,accX=0,lock=0,idle=null;
 addEventListener('wheel',e=>{if(body.classList.contains('menu-open'))return;if(state!=='grid'||body.classList.contains('about'))return;e.preventDefault();
+ if(VW<=700){SY+=e.deltaY;place(false);return}
  acc+=e.deltaY;accX+=e.deltaX;clearTimeout(idle);idle=setTimeout(()=>{acc=accX=0},180);
  if(Date.now()<lock)return;const T=34;
  if(Math.abs(accX)>T&&Math.abs(accX)>Math.abs(acc)){move(Math.sign(accX),0)}else if(Math.abs(acc)>T){move(0,Math.sign(acc))}else return;
@@ -397,10 +402,12 @@ function move(dx,dy){veil(true);const q=pos(sel);let best=-1,bd=1e9;
  if(best>=0)select(best)}
 /* no dragging: click a tile to focus or open it; touch screens keep a swipe */
 let drag=null;
-$('#stage').addEventListener('pointerdown',e=>{if(state!=='grid')return;drag={x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse',t:e.target.closest('.cell')}});
+let mv=0,mraf=0;const fling=()=>{let last=performance.now();cancelAnimationFrame(mraf);const f=now=>{const dt=Math.min(40,now-last);last=now;SY-=mv*dt;mv*=Math.pow(.95,dt/16.7);place(false);if(Math.abs(mv)>.02&&state==='grid')mraf=requestAnimationFrame(f)};mraf=requestAnimationFrame(f)};
+$('#stage').addEventListener('pointerdown',e=>{if(state!=='grid')return;cancelAnimationFrame(mraf);mv=0;drag={x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse',t:e.target.closest('.cell'),sy:SY,ly:e.clientY,lt:performance.now()}});
+$('#stage').addEventListener('pointermove',e=>{if(!drag||VW>700||state!=='grid')return;const now=performance.now();SY=drag.sy-(e.clientY-drag.y);mv=(e.clientY-drag.ly)/Math.max(1,now-drag.lt);drag.ly=e.clientY;drag.lt=now;place(false)});
 $('#stage').addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;const dx=e.clientX-d.x,dy=e.clientY-d.y;
- if(Math.hypot(dx,dy)>10){if(d.touch&&state==='grid'&&Math.hypot(dx,dy)>50){if(Math.abs(dx)>Math.abs(dy))move(-Math.sign(dx),0);else move(0,-Math.sign(dy))}return}
- if(!d.t||state!=='grid')return;const i=+d.t.dataset.i;if(i===sel)openP();else select(i)});
+ if(Math.hypot(dx,dy)>10){if(VW<=700){if(performance.now()-d.lt<80)fling();return}if(d.touch&&state==='grid'&&Math.hypot(dx,dy)>50){if(Math.abs(dx)>Math.abs(dy))move(-Math.sign(dx),0);else move(0,-Math.sign(dy))}return}
+ if(!d.t||state!=='grid')return;const i=+d.t.dataset.i;if(VW<=700){if(i!==sel)select(i,false);openP();return}if(i===sel)openP();else select(i)});
 $('#stage').addEventListener('pointercancel',()=>{drag=null});
 /* gentle drift: the wall leans a little toward the cursor and eases back when the pointer leaves */
 {const MAXX=42,MAXY=28;let tx=0,ty=0,dx=0,dy=0;const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
