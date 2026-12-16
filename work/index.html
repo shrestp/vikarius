@@ -54,7 +54,17 @@ body.loading .navblur,body.open .navblur,body.menu-open .navblur{opacity:0}
 .ready .cell{opacity:1;filter:none;transition-delay:var(--d,0s),var(--d,0s)}
 .cell svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cell .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0E1421}
-@media(max-width:700px){.cell .thumb{object-fit:contain}}
+/* touch screens, phones and tablets (2026-12-16): every card shows its name, no hover needed; phone cards are short and filled */
+.cell .cap{display:none}
+@media (hover:none),(max-width:1024px){
+ .cell .cap{display:flex;flex-direction:column;gap:calc(4px*var(--iz,1));position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 calc(16px*var(--iz,1)) calc(15px*var(--iz,1));color:#fff;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.3);transition:opacity .4s var(--ease)}
+ .cell .cap b{font:600 calc(15px*var(--iz,1))/1.15 Inter,sans-serif;letter-spacing:-.01em}
+ .cell .cap span{font:400 calc(12px*var(--iz,1))/1.3 Inter,sans-serif;color:#ffffffc7}
+ .ready .cell::after{opacity:1!important;background:linear-gradient(transparent 45%,rgba(8,10,16,.72))!important}
+ body.open .cell .cap,body.loading .cell .cap,body.open .cell::after{opacity:0!important}
+ body:not(.open):not(.loading) .frame .lab,body:not(.open):not(.loading) .cross{display:none}
+ body.veil .ready .cell.sel>.thumb{scale:1}
+}
 /* hovered card: a dark veil so its labels read clearly */
 .cell::after{content:"";position:absolute;inset:0;background:rgba(8,10,16,.8);opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
 body.veil .ready .cell.sel::after{opacity:1}
@@ -296,10 +306,10 @@ function art(p,v=0){if(p.img&&!v)return `<img class="thumb" src="${esc(p.img)}" 
 /* layout */
 const canvas=$('#canvas'),frame=$('#frame'),body=document.body;
 let VW,VH,cw,ch,G=24,Z,sel=START,off={x:0,y:0},state='grid';
-function measure(){VW=innerWidth;VH=innerHeight;const ph=VW<=700;cw=ph?VW:.99*VW;ch=ph?VH:.98*VH;COLS=ph?1:3;ROWS=Math.ceil(P.length/COLS);arow=pos(sel).r;
+function measure(){VW=innerWidth;VH=innerHeight;const ph=VW<=700;cw=ph?VW:.99*VW;ch=ph?Math.round(VW*.7):.98*VH;COLS=ph?1:3;ROWS=Math.ceil(P.length/COLS);arow=pos(sel).r;
  /* every column fits across the screen: no sideways panning */
  Z=ph?Math.min(.8,(VW-56)/cw):(VW-2*Math.max(32,VW*.03))/(COLS*cw+(COLS-1)*G);
- frame.style.setProperty('--fw',cw*Z+'px');frame.style.setProperty('--fh',ch*Z+'px');
+ frame.style.setProperty('--fw',cw*Z+'px');canvas.style.setProperty('--iz',(1/Z).toFixed(4));frame.style.setProperty('--fh',ch*Z+'px');
  canvas.querySelectorAll('.cell').forEach((el,i)=>{el.style.width=cw+'px';el.style.height=ch+'px';const q=pos(i);el.style.left=q.c*(cw+G)+'px';el.style.top=q.r*(ch+G)+'px'});
  place(false)}
 /* grid offset: the wall is centred across the width; vertically it follows the focused row, kept inside the screen */
@@ -313,7 +323,7 @@ function place(anim,zoom){const q=pos(sel),cx=q.c*(cw+G)+cw/2,cy=q.r*(ch+G)+ch/2
  else canvas.style.transform=`translate(${VW/2}px,${VH/2}px) scale(1) translate(${-cx}px,${-cy}px)`;
  if(!anim){void frame.offsetWidth;body.classList.remove('notr')}}
 function shrinkTo(){const t=tileXY(sel),d=$('#detail');d.style.setProperty('--z',Z);d.style.setProperty('--sx',t.x-VW/2+'px');d.style.setProperty('--sy',t.y-VH/2+'px')}
-canvas.innerHTML=P.map((p,i)=>`<div class="cell" data-i="${i}" role="button" aria-label="${esc(p.t)}, ${esc(p.c)}">${art(p)}</div>`).join('');
+canvas.innerHTML=P.map((p,i)=>`<div class="cell" data-i="${i}" role="button" aria-label="${esc(p.t)}, ${esc(p.c)}">${art(p)}<div class="cap" aria-hidden="true"><b>${esc(p.n)}</b><span>${esc(p.d)}</span></div></div>`).join('');
 const cells=[...canvas.children];
 let ht=null,vt=null;const veil=on=>body.classList.toggle('veil',on);
 if(!matchMedia('(hover:hover) and (pointer:fine)').matches)veil(true);
