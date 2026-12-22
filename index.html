@@ -88,9 +88,9 @@ body.menu-open .menu .menu-cta{opacity:1;transition-delay:.3s}
 .hint{position:absolute;left:50%;transform:translateX(-50%);font:400 var(--hint-size,10.8px)/1 ui-monospace,Menlo,monospace;color:var(--soft);white-space:nowrap;transition:color .25s}
 .hint.title{color:var(--hint-title,var(--blue))}
 .rise{opacity:0}
-/* phone hero (2026-12-15): vertical VIKARIUS, swipeable orbit with the centre card's name under it, headline at the bottom */
+/* phone and tablet hero, up to 900px (2026-12-15, tablets 2026-12-22): vertical VIKARIUS, swipeable orbit with the centre card's name under it, headline at the bottom */
 .vword,.oname{display:none}.k2 .mbr{display:none}
-@media(max-width:600px){
+@media(max-width:900px){
 .hero.hero{height:max(620px,100svh);touch-action:pan-y}
 .script{transition:opacity .35s}.script:not(.docked){opacity:0}
 .vword{display:none!important;position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}
@@ -106,6 +106,7 @@ body.menu-open .menu .menu-cta{opacity:1;transition-delay:.3s}
 .ed-btn{display:none!important}
 .tile:hover{--h:1}.orbit:has(.tile:hover) .tile:not(:hover){filter:none!important;opacity:1!important}
 }
+@media(min-width:601px) and (max-width:900px) and (min-height:700px){#k1{font-size:14px!important}#k2{font-size:min(72px,8.8vw)!important}#cta .lede{font-size:18px}.oname{font-size:15px}}
 /* stacked layout: drop the desktop nudge on the Featured work heading so it stays under its pill */
 @media(max-width:820px){#feat-h{top:0!important}}
 /* stacked Since 2004: logo wall first */
@@ -1922,12 +1923,14 @@ function applyItems(){document.querySelectorAll('[data-edit]').forEach(el=>{cons
 function layout(){applyVars();applyItems();W=hero.clientWidth;H=Math.max(680,Math.min(innerHeight,920));const vs=Math.min(1,hero.clientHeight/(H+DROP));hero.style.setProperty('--vs',vs.toFixed(4));R=Math.min(H*.6,W*.42)*L.ringSize*vs;cy=H*.76*vs;sizes=tiles.map(()=>L.cardSize*vs);orbit.style.top=(cy+(DROP+L.ring.y)*vs)+'px';orbit.style.left=`calc(50% + ${L.ring.x}px)`;const sc=hero.querySelector('.script');sc.style.top=((H*.07+L.word.y)*vs)+'px';sc.style.translate=`${L.word.x}px 0`;hero.querySelector('.side')?.style.setProperty('translate',`${L.side.x}px ${L.side.y}px`);if($('proof'))$('proof').style.paddingTop=L.proofGap+'px';
   tiles.forEach((el,i)=>{const s=sizes[i];el.style.width=s+'px';el.style.height=(s/1.6)+'px';el.dataset.s=s});
   const put=(id,base)=>{const el=$(id),o=L[id];el.style.top=((base+DROP+o.y)*vs)+'px';el.style.scale=vs<1?vs.toFixed(4):'';el.style.transformOrigin=vs<1&&id!=='h1'?'0 0':'';if(id==='h1'){el.style.left=o.x+'px';el.style.right=(-o.x)+'px'}else el.style.marginLeft=o.x+'px'};
-  put('mark',H*.55);put('h1',H*.775);put('cta',H*.935);put('hint',H*.66);mobLayout();}
-function mobLayout(){MOB=innerWidth<=600;tiles.forEach((el,i)=>el.style.display=MOB&&i>=8?'none':'');if(!MOB)return;
-  const Hh=hero.clientHeight;W=hero.clientWidth;const cw=Math.round(Math.min(W*.36,170)),ch=cw*1.25;R=W*1.31;
+  put('mark',H*.55);put('h1',H*.775);put('cta',H*.935);put('hint',H*.66);mobLayout();if(!MOB)clearCta(vs)}
+// the subtitle always starts at least 18px under the headline, whatever the window height
+function clearCta(vs){const k=$('k2'),ct=$('cta'),ty=parseFloat((k.style.translate||'').split(' ')[1])||0,min=k.getBoundingClientRect().bottom-ty*vs-hero.getBoundingClientRect().top+18;if(parseFloat(ct.style.top)<min)ct.style.top=min.toFixed(1)+'px'}
+function mobLayout(){MOB=innerWidth<=900;tiles.forEach((el,i)=>el.style.display=MOB&&i>=9?'none':'');if(!MOB)return;
+  const Hh=hero.clientHeight;W=hero.clientWidth;const tab=W>600,cw=Math.round(tab?Math.min(W*.3,250,Hh*.288):Math.min(W*.36,170)),ch=cw*1.25;R=tab?cw*3.64:W*1.31;
   sizes=tiles.map(()=>cw);tiles.forEach(el=>{el.style.width=cw+'px';el.style.height=ch+'px';el.dataset.s=cw;el.dataset.h=ch});
   const h1=$('h1'),ct=$('cta');[h1,ct].forEach(e=>{e.style.scale='';e.style.transformOrigin=''});h1.style.left='0';h1.style.right='0';ct.style.marginLeft='';
-  const sm=Hh<720,cTop=Hh-(sm?20:28)-ct.offsetHeight,hTop=cTop-(sm?14:22)-h1.offsetHeight;ct.style.top=cTop+'px';h1.style.top=hTop+'px';
+  const sm=Hh<720,cTop=Hh-(sm?20:28)-ct.offsetHeight,hTop=cTop-(sm&&!tab?20:28)-h1.offsetHeight;ct.style.top=cTop+'px';h1.style.top=hTop+'px';
   const vw=$('vword'),vT=Math.max(48,Hh*.07),vH=Math.max(200,hTop-Hh*.035-vT);if(vw){vw.style.top=vT+'px';vw.style.height=vH+'px'}
   const topY=vT+vH*.5-15;orbit.style.top=(topY+R)+'px';orbit.style.left='50%';hero.style.setProperty('--mfade',((topY+ch/2+70)/Hh*100).toFixed(1)+'%');
   const on=$('oname');if(on)on.style.top=(topY+ch/2+16)+'px';setTimeout(()=>dispatchEvent(new Event('scroll')),0)}
@@ -1961,7 +1964,7 @@ hero.addEventListener('pointerdown',e=>{if(!MOB||editing||e.target.closest('#cta
 hero.addEventListener('pointermove',e=>{if(!act)return;const dx=e.clientX-sx;if(!moved&&Math.abs(dx)>8){moved=true;mDrag=true;s0=spin-(dx>0?8:-8)*MSTEP/(R*MASTEP)}if(!moved)return;const now=performance.now();v=(e.clientX-lx)/Math.max(1,now-lt);lx=e.clientX;lt=now;spin=s0+dx*MSTEP/(R*MASTEP);mT=spin;mAuto=0;if(mode==='static')draw()});
 const end=()=>{if(!act)return;act=false;if(!moved)return;mDrag=false;sup=performance.now();const proj=spin+Math.max(-2,Math.min(2,v))*160*MSTEP/(R*MASTEP);mT=Math.round(proj/MSTEP)*MSTEP;snap()};
 hero.addEventListener('pointerup',end);hero.addEventListener('pointercancel',()=>{if(act&&moved)end();else act=false});
-orbit.addEventListener('click',e=>{if(!MOB||editing)return;if(performance.now()-sup<350){e.stopImmediatePropagation();e.preventDefault();return}const tl=e.target.closest('.tile');if(!tl)return;const i=tiles.indexOf(tl)%9,k=Math.round(-spin/MSTEP),idx=((k%9)+9)%9;if(i!==idx){e.stopImmediatePropagation();e.preventDefault();let d=i-idx;if(d>4)d-=8;if(d<-4)d+=8;mT=-(k+d)*MSTEP;snap()}},true)})();
+orbit.addEventListener('click',e=>{if(!MOB||editing)return;if(performance.now()-sup<350){e.stopImmediatePropagation();e.preventDefault();return}const tl=e.target.closest('.tile');if(!tl)return;const i=tiles.indexOf(tl)%9,k=Math.round(-spin/MSTEP),idx=((k%9)+9)%9;if(i!==idx){e.stopImmediatePropagation();e.preventDefault();let d=i-idx;if(d>4)d-=9;if(d<-4)d+=9;mT=-(k+d)*MSTEP;snap()}},true)})();
 window.__seek=ms=>{cancelAnimationFrame(raf);t=ms;spin=ms*(2*Math.PI/130000);layout();draw()};
 // proof strip: reveal and count up once when scrolled into view
 (()=>{const pr=$('proof');if(!pr)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
